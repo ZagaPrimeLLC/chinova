@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand & Surface Colors */
+  --color-forest: #0F4A33;
+  --color-forest-deep: #003220;
+  --color-forest-hover: #165A3F;
+  --color-forest-soft: #154934;
+  --color-gold: #B8892D;
+  --color-gold-soft: #FFDEA9;
+  --color-gold-muted: #7D5800;
+  --color-cream: #FBF8F2;
+  --color-sage: #E6EEE8;
+  --color-sage-low: #F5F8F5;
+  --color-sage-border: #D2DDD5;
+  --color-ink: #1B2B24;
+  --color-ink-muted: #3D5347;
+  --color-surface-card: #FFFFFF;
+
+  /* Crisis Notice Colors */
+  --color-crisis-bg: #F5EBE6;
+  --color-crisis-border: #E8D4CC;
+  --color-crisis-badge: #E5CDC5;
+  --color-crisis-ink: #8C3A27;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sanctuary: 0 10px 30px -10px rgba(15, 74, 51, 0.06);
+  --shadow-sanctuary-hover: 0 20px 40px -15px rgba(15, 74, 51, 0.1);
+  --shadow-header: 0 4px 20px -6px rgba(15, 74, 51, 0.08);
+
+  /* Spacing & Container */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-space-2xl: 5rem;
+  --spacing-space-3xl: 7rem;
+  --container-max: 1200px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-sage);
+    color: var(--color-forest-deep);
+  }
+
+  /* Accessible Gold Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.sanctuary-card {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-sage);
+  box-shadow: var(--shadow-sanctuary);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sanctuary-card:hover {
+  box-shadow: var(--shadow-sanctuary-hover);
+  transform: translateY(-2px);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(184, 137, 45, 0) 0%,
+    rgba(184, 137, 45, 0.4) 50%,
+    rgba(184, 137, 45, 0) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .sanctuary-card:hover {
+    transform: none;
+  }
+}

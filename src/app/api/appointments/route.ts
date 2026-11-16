@@ -1,0 +1,110 @@
+import { NextResponse } from "next/server";
+import { appointmentRequests, getDb } from "@/lib/db";
+import { appointmentSchema } from "@/lib/validations/forms";
+import { validateSubmissionSecurity } from "@/lib/security/spam";
+import {
+  getClinicNotificationRecipient,
+  sendNotification,
+} from "@/lib/email/mailer";
+
+export async function POST(request: Request) {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "Invalid request payload." },
+      { status: 400 }
+    );
+  }
+
+  const parsed = appointmentSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Please check the highlighted fields and try again.",
+        fieldErrors: parsed.error.flatten().fieldErrors,
+      },
+      { status: 400 }
+    );
+  }
+
+  const security = await validateSubmissionSecurity({
+    honeypot: parsed.data.website,
+    formLoadedAt: parsed.data.formLoadedAt,
+    turnstileToken: parsed.data.turnstileToken,
+    headers: request.headers,
+    scope: "appointments",
+  });
+
+  if (!security.ok) {
+    if (security.reason === "rate_limited") {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Too many requests in a short period. Please wait a few minutes or call our practice directly.",
+        },
+        { status: 429 }
+      );
+    }
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "Your submission could not be verified. Please wait a moment and try again.",
+      },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const db = getDb();
+    const [inserted] = await db
+      .insert(appointmentRequests)
+      .values({
+        fullName: parsed.data.fullName,
+        phone: parsed.data.phone,
+        email: parsed.data.email,
+        preferredContact: parsed.data.preferredContact,
+        serviceId: parsed.data.serviceId || null,
+        consultationType: parsed.data.consultationType,
+        preferredDate: parsed.data.preferredDate,
+        preferredTime: parsed.data.preferredTime,
+        clinicianId: parsed.data.clinicianId || null,
+        note: parsed.data.note || null,
+        consentGiven: parsed.data.consentGiven,
+        status: "new",
+      })
+      .returning({ id: appointmentRequests.id });
+
+    const clinicRecipient = getClinicNotificationRecipient();
+    if (clinicRecipient) {
+      await sendNotification({
+        to: clinicRecipient,
+        subject: "New Chinova Appointment Request Received",
+        text: `A new confidential appointment request (ID: ${inserted.id}) has been submitted via the website. Please review it in the Chinova Admin Portal.`,
+        eventTag: "appointment_clinic_notify",
+      });
+    }
+
+    await sendNotification({
+      to: parsed.data.email,
+      subject: "We Received Your Appointment Request — Chinova Psychiatry & Wellness",
+      text: `Thank you for reaching out to Chinova Psychiatry & Wellness.\n\nWe have received your confidential appointment request for ${parsed.data.preferredDate} (${parsed.data.preferredTime}) and will follow up via your preferred contact method.\n\nIf you are experiencing an urgent mental health crisis, please call 911 or dial/text 988 immediately.`,
+      eventTag: "appointment_patient_ack",
+    });
+
+    return NextResponse.json({ ok: true, id: inserted.id }, { status: 201 });
+  } catch {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "We could not save your request right now. Please try again or call our practice directly.",
+      },
+      { status: 500 }
+    );
+  }
+}

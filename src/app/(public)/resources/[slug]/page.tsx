@@ -1,0 +1,115 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Clock } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { getCachedArticleBySlug } from "@/lib/db/cached";
+import { Button, Container, Eyebrow, Skeleton } from "@/components/ui";
+import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
+import { JsonLd } from "@/components/shared/JsonLd";
+
+function estimateReadingTime(body: string): number {
+  const words = body.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await getCachedArticleBySlug(slug);
+  if (!article) return { title: "Article Not Found" };
+
+  return {
+    title: article.seoTitle ?? article.title,
+    description: article.seoDescription ?? article.excerpt,
+    alternates: { canonical: `/resources/${article.slug}` },
+    openGraph: {
+      title: article.seoTitle ?? `${article.title} | ${siteConfig.name}`,
+      description: article.seoDescription ?? article.excerpt,
+      type: "article",
+      url: `/resources/${article.slug}`,
+    },
+  };
+}
+
+async function ArticleDetailContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const article = await getCachedArticleBySlug(slug);
+  if (!article) notFound();
+
+  const minutes = estimateReadingTime(article.body);
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.publishedAt?.toISOString(),
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+    },
+  };
+
+  return (
+    <>
+      <JsonLd data={articleJsonLd} />
+      <div className="flex items-center gap-3 mb-4">
+        <Eyebrow>{article.category}</Eyebrow>
+        <span className="inline-flex items-center gap-1 text-[12px] text-ink-muted">
+          <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+          {minutes} min read
+        </span>
+      </div>
+
+      <h1 className="font-serif text-[32px] sm:text-[44px] text-forest-deep font-normal leading-tight mb-5">
+        {article.title}
+      </h1>
+      <p className="text-[18px] text-ink-muted leading-relaxed pb-8 mb-8 border-b border-sage">
+        {article.excerpt}
+      </p>
+
+      <MarkdownRenderer content={article.body} />
+
+      <div className="mt-14 pt-8 border-t border-sage flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p className="text-[14px] text-ink-muted">
+          Educational content only—not a substitute for personal medical advice.
+        </p>
+        <Button href="/book-appointment" variant="primary" size="md">
+          Book an Appointment
+        </Button>
+      </div>
+    </>
+  );
+}
+
+export default function ArticleDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <article className="bg-cream py-14 md:py-20">
+      <Container size="narrow">
+        <Link
+          href="/resources"
+          className="inline-flex items-center gap-2 text-[14px] font-medium text-ink-muted hover:text-forest-deep mb-8 transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Back to all resources</span>
+        </Link>
+
+        <Suspense fallback={<Skeleton className="h-72 w-full" />}>
+          <ArticleDetailContent params={params} />
+        </Suspense>
+      </Container>
+    </article>
+  );
+}
