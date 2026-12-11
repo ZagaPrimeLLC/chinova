@@ -2,9 +2,51 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Baby,
+  Brain,
+  CloudRain,
+  Compass,
+  HeartHandshake,
+  Leaf,
+  LifeBuoy,
+  Moon,
+  Repeat,
+  Search,
+  Shield,
+} from "lucide-react";
 import type { Condition } from "@/db/schema";
 import { Card, CardDescription, CardHeader, CardTitle, Input } from "@/components/ui";
+
+function ConditionIcon({ slug }: { slug: string }) {
+  const cls = "h-5 w-5 text-gold";
+  switch (slug) {
+    case "depression-and-anxiety":
+      return <CloudRain className={cls} aria-hidden="true" />;
+    case "adhd-and-behavioral-concerns":
+      return <Brain className={cls} aria-hidden="true" />;
+    case "bipolar-disorder":
+      return <Activity className={cls} aria-hidden="true" />;
+    case "trauma-and-ptsd":
+      return <Shield className={cls} aria-hidden="true" />;
+    case "ocd":
+      return <Repeat className={cls} aria-hidden="true" />;
+    case "sleep-problems":
+      return <Moon className={cls} aria-hidden="true" />;
+    case "postpartum-mood-disorders":
+      return <Baby className={cls} aria-hidden="true" />;
+    case "schizophrenia-and-psychotic-disorders":
+      return <Compass className={cls} aria-hidden="true" />;
+    case "stress-grief-and-life-transitions":
+      return <Leaf className={cls} aria-hidden="true" />;
+    case "substance-use-disorders":
+      return <LifeBuoy className={cls} aria-hidden="true" />;
+    default:
+      return <HeartHandshake className={cls} aria-hidden="true" />;
+  }
+}
 
 export function ConditionsDirectory({ conditions }: { conditions: Condition[] }) {
   const [query, setQuery] = useState("");
@@ -57,6 +99,9 @@ export function ConditionsDirectory({ conditions }: { conditions: Condition[] })
           {filtered.map((condition) => (
             <Card key={condition.id} className="flex flex-col justify-between">
               <div>
+                <div className="w-11 h-11 rounded-2xl bg-sage-low border border-gold/30 flex items-center justify-center mb-4">
+                  <ConditionIcon slug={condition.slug} />
+                </div>
                 <CardHeader>
                   <CardTitle>{condition.title}</CardTitle>
                 </CardHeader>

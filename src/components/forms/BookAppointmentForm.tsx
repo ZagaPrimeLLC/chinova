@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -442,7 +443,21 @@ export function BookAppointmentForm({
             />
 
             <Checkbox
-              label="I consent to Chinova Psychiatry & Wellness contacting me regarding this appointment request in accordance with the Privacy Policy."
+              label={
+                <>
+                  I consent to Chinova Psychiatry &amp; Wellness contacting me regarding this
+                  appointment request in accordance with the{" "}
+                  <Link
+                    href="/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline text-forest-deep hover:text-gold transition-colors font-medium"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
+                </>
+              }
               error={errors.consentGiven?.message}
               {...register("consentGiven")}
             />

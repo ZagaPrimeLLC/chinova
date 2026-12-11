@@ -151,8 +151,8 @@ export default async function HomePage() {
               <div className="relative w-full max-w-[440px]">
                 <div className="relative rounded-t-[200px] rounded-b-2xl overflow-hidden border border-gold/40 shadow-xl bg-sage aspect-[4/5]">
                   <Image
-                    src="/images/sanctuary-hero.png"
-                    alt="Warm, sunlit private clinic sanctuary with natural linen armchair and botanical plants"
+                    src="/images/home-hero.jpg"
+                    alt="Warm, compassionate psychiatric consultation at Chinova Psychiatry & Wellness"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 440px"
@@ -495,83 +495,118 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* SECTION 9: MEET THE TEAM PREVIEW (DB-DRIVEN, NO FAKE CLINICIANS) */}
+      {/* SECTION 9: MEET OUR PSYCHIATRIC HEALTH NURSE (2-COLUMN TEXT-IMAGE) */}
       <section
         id="team"
         className="bg-sage py-16 md:py-24 border-t border-sage-border"
       >
         <Container>
           <SectionHeading
-            eyebrow="Clinical Team"
-            title="Meet our clinicians"
-            description="Dedicated mental health professionals united by clinical care and quiet human empathy."
+            eyebrow="Clinical Leadership"
+            title="Meet Our Psychiatric Health Nurse"
+            description="Dedicated mental health care grounded in clinical excellence and quiet human empathy."
             align="center"
             className="mb-12"
           />
 
-          {teamMembers.length === 0 ? (
-            <Card hoverable={false} className="max-w-2xl mx-auto text-center">
-              <div className="w-12 h-12 rounded-full bg-sage flex items-center justify-center mx-auto mb-4">
-                <UserCheck className="h-5 w-5 text-gold" aria-hidden="true" />
-              </div>
-              <CardTitle className="mb-2">
-                [PLACEHOLDER] Clinician Profiles Coming Soon
-              </CardTitle>
-              <CardDescription className="mb-6">
-                Verified clinician biographies and credentials are published here once
-                confirmed by the practice. Reach out anytime and our intake team will
-                match you with the right specialist.
-              </CardDescription>
-              <div className="flex flex-wrap justify-center gap-3">
-                <Button href="/team" variant="secondary" size="sm">
-                  View Team Page
-                </Button>
-                <Button href="/book-appointment" variant="primary" size="sm">
-                  Request a Consultation
-                </Button>
-              </div>
-            </Card>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-              {teamMembers.slice(0, 3).map((member) => (
-                <Card key={member.id} padding="none" className="overflow-hidden flex flex-col">
-                  <div className="h-64 bg-cream relative flex items-center justify-center border-b border-sage">
-                    {member.photoUrl ? (
+          {(() => {
+            const featuredClinician =
+              teamMembers.find((m) => m.slug === "ifeoma-nwafor") ??
+              teamMembers[0];
+
+            if (!featuredClinician) {
+              return (
+                <Card hoverable={false} className="max-w-2xl mx-auto text-center">
+                  <div className="w-12 h-12 rounded-full bg-sage flex items-center justify-center mx-auto mb-4">
+                    <UserCheck className="h-5 w-5 text-gold" aria-hidden="true" />
+                  </div>
+                  <CardTitle className="mb-2">Clinician Profile Coming Soon</CardTitle>
+                  <CardDescription className="mb-6">
+                    Verified clinician biographies and credentials are published here once
+                    confirmed by the practice.
+                  </CardDescription>
+                  <Button href="/team" variant="secondary" size="sm">
+                    View Team Page
+                  </Button>
+                </Card>
+              );
+            }
+
+            return (
+              <Card
+                hoverable={false}
+                padding="none"
+                className="overflow-hidden max-w-5xl mx-auto bg-cream border-sage-border"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  {/* Text Column */}
+                  <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
+                    <Eyebrow className="mb-2">Lead Psychiatric Provider</Eyebrow>
+                    <h3 className="font-serif text-[30px] sm:text-[36px] text-forest-deep font-normal leading-tight">
+                      {featuredClinician.name}
+                    </h3>
+                    <p className="text-[14px] uppercase tracking-[0.14em] text-gold-muted font-semibold mt-2 mb-5">
+                      {featuredClinician.title}
+                    </p>
+                    <p className="text-[16px] text-ink-muted leading-[1.75] mb-6">
+                      {featuredClinician.bio}
+                    </p>
+
+                    {featuredClinician.specialties.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mb-8">
+                        {featuredClinician.specialties.map((specialty) => (
+                          <Badge key={specialty} variant="sage">
+                            {specialty}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-4">
+                      <Button
+                        href={`/team/${featuredClinician.slug}`}
+                        variant="primary"
+                      >
+                        View profile
+                        <ArrowRight className="h-4 w-4 ml-2" aria-hidden="true" />
+                      </Button>
+                      <Button href="/team" variant="secondary">
+                        Full Care Team
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Image Column */}
+                  <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-[420px] bg-sage-low border-t lg:border-t-0 lg:border-l border-sage-border flex items-center justify-center">
+                    {featuredClinician.photoUrl ? (
                       <Image
-                        src={member.photoUrl}
-                        alt={member.name}
+                        src={featuredClinician.photoUrl}
+                        alt={featuredClinician.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 1024px) 100vw, 40vw"
                         className="object-cover"
                       />
                     ) : (
-                      <UserCheck className="h-12 w-12 text-gold/60" aria-hidden="true" />
+                      <div className="flex flex-col items-center justify-center text-center p-8">
+                        <div className="w-24 h-24 rounded-full bg-cream border border-gold/40 flex items-center justify-center mb-4 shadow-sm">
+                          <UserCheck
+                            className="h-10 w-10 text-gold"
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <p className="font-serif text-[20px] text-forest-deep">
+                          {featuredClinician.name}
+                        </p>
+                        <p className="text-[12px] uppercase tracking-[0.12em] text-ink-muted mt-1">
+                          {featuredClinician.title}
+                        </p>
+                      </div>
                     )}
                   </div>
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-serif text-[21px] text-forest-deep font-medium">
-                        {member.name}
-                      </h3>
-                      <p className="text-[13px] text-gold font-medium mt-0.5 mb-3">
-                        {member.title}
-                      </p>
-                      <p className="text-[14px] text-ink-muted leading-relaxed mb-4 line-clamp-3">
-                        {member.bio}
-                      </p>
-                    </div>
-                    <Link
-                      href={`/team/${member.slug}`}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-medium text-forest-deep hover:text-gold transition-colors"
-                    >
-                      <span>View profile</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          )}
+                </div>
+              </Card>
+            );
+          })()}
         </Container>
       </section>
 

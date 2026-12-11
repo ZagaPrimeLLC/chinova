@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -75,6 +76,19 @@ async function ArticleDetailContent({
       <p className="text-[18px] text-ink-muted leading-relaxed pb-8 mb-8 border-b border-sage">
         {article.excerpt}
       </p>
+
+      {article.coverImageUrl && (
+        <div className="relative rounded-2xl overflow-hidden border border-sage-border aspect-[16/9] mb-10 bg-sage-low">
+          <Image
+            src={article.coverImageUrl}
+            alt={article.title}
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 760px"
+            className="object-cover"
+          />
+        </div>
+      )}
 
       <MarkdownRenderer content={article.body} />
 

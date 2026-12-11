@@ -24,7 +24,7 @@ export const siteConfig = {
     whatsappDisplay: "(908) 280-1337", // [PLACEHOLDER] Confirm dedicated WhatsApp number if separate
     whatsappHref: "https://wa.me/19082801337", // [PLACEHOLDER]
     faxDisplay: "(908) 280-2064",
-    email: "care@chinovapsychiatry.example", // [PLACEHOLDER] Confirm official clinic email
+    email: "talktosupport@chinovapsychiatry.com",
     addressLine1: "51 JFK Parkway, First Floor West",
     addressLine2: "Short Hills, NJ 07078",
   },
@@ -60,7 +60,6 @@ export const siteConfig = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Conditions", href: "/conditions" },
-    { label: "Our Team", href: "/team" },
     { label: "Resources", href: "/resources" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },

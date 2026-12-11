@@ -19,7 +19,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <>
+      <section className="bg-cream py-16 md:py-24">
       <Container>
         <SectionHeading
           eyebrow="Get in Touch"
@@ -106,5 +107,20 @@ export default function ContactPage() {
         </div>
       </Container>
     </section>
+
+      {/* Full-Width Office Map Section */}
+      <section className="w-full border-t border-sage-border bg-sage-low">
+        <div className="w-full h-[420px] sm:h-[500px] lg:h-[560px]">
+          <iframe
+            title="Chinova Psychiatry & Wellness — 51 JFK Parkway, Short Hills, NJ 07078"
+            src="https://www.google.com/maps?q=51+JFK+Parkway,+Short+Hills,+NJ+07078&output=embed"
+            className="w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+      </section>
+    </>
   );
 }

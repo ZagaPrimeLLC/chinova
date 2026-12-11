@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Lock, ShieldCheck, Sprout, HeartHandshake } from "lucide-react";
+import { Lock, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
   Button,
@@ -58,8 +58,8 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden border border-gold/30 shadow-lg aspect-[4/3] bg-sage">
                 <Image
-                  src="/images/sanctuary-hero.png"
-                  alt="Calm, sunlit interior at Chinova Psychiatry & Wellness"
+                  src="/images/about-hero.jpg"
+                  alt="Warm therapy and psychiatric care conversation at Chinova Psychiatry & Wellness"
                   fill
                   sizes="(max-width: 1024px) 100vw, 460px"
                   className="object-cover"
@@ -80,33 +80,104 @@ export default function AboutPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {[
-              {
-                icon: HeartHandshake,
-                title: "Compassionate",
-                body: "We listen without rush or judgment. Every conversation is grounded in dignity, warmth, and clear language.",
-              },
-              {
-                icon: Sprout,
-                title: "Personalized",
-                body: "No two minds are alike. Your care plan is shaped around your biology, history, and personal goals.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "Excellence",
-                body: "We combine evidence-based psychiatry with thoughtful follow-up and strict confidentiality.",
-              },
-            ].map((item) => (
-              <Card key={item.title} hoverable={false}>
-                <div className="w-11 h-11 rounded-full bg-sage flex items-center justify-center mb-4">
-                  <item.icon className="h-5 w-5 text-gold" aria-hidden="true" />
-                </div>
-                <CardHeader>
-                  <CardTitle>{item.title}</CardTitle>
-                </CardHeader>
-                <CardDescription>{item.body}</CardDescription>
-              </Card>
-            ))}
+            <Card hoverable={false}>
+              <div className="w-12 h-12 rounded-2xl bg-sage-low border border-gold/30 flex items-center justify-center mb-4">
+                {/* Custom Pillar Icon: Compassionate */}
+                <svg
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  className="h-7 w-7"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 26.5C16 26.5 6.5 20.4 6.5 12.8C6.5 9.5 9.1 7 12.2 7C14.1 7 15.4 8 16 9.3C16.6 8 17.9 7 19.8 7C22.9 7 25.5 9.5 25.5 12.8C25.5 20.4 16 26.5 16 26.5Z"
+                    stroke="#0F4A33"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M12.5 15.5C13.5 16.7 14.7 17.3 16 17.3C17.3 17.3 18.5 16.7 19.5 15.5"
+                    stroke="#B8892D"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+              <CardHeader>
+                <CardTitle>Compassionate</CardTitle>
+              </CardHeader>
+              <CardDescription>
+                We listen without rush or judgment. Every conversation is grounded in
+                dignity, warmth, and clear language.
+              </CardDescription>
+            </Card>
+
+            <Card hoverable={false}>
+              <div className="w-12 h-12 rounded-2xl bg-sage-low border border-gold/30 flex items-center justify-center mb-4">
+                {/* Custom Pillar Icon: Personalized */}
+                <svg
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  className="h-7 w-7"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="16"
+                    cy="16"
+                    r="9.5"
+                    stroke="#0F4A33"
+                    strokeWidth="1.75"
+                  />
+                  <path
+                    d="M16 10.5V21.5M16 15.5C16 12.5 19.8 11.5 21 11.5C21 14.5 18.8 16 16 16M16 18C16 15 12.2 14 11 14C11 17 13.2 18.5 16 18.5"
+                    stroke="#B8892D"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <CardHeader>
+                <CardTitle>Personalized</CardTitle>
+              </CardHeader>
+              <CardDescription>
+                No two minds are alike. Your care plan is shaped around your biology,
+                history, and personal goals.
+              </CardDescription>
+            </Card>
+
+            <Card hoverable={false}>
+              <div className="w-12 h-12 rounded-2xl bg-sage-low border border-gold/30 flex items-center justify-center mb-4">
+                {/* Custom Pillar Icon: Excellence */}
+                <svg
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  className="h-7 w-7"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 5.5L24.5 9V15.5C24.5 21.2 20.8 25.3 16 26.8C11.2 25.3 7.5 21.2 7.5 15.5V9L16 5.5Z"
+                    stroke="#0F4A33"
+                    strokeWidth="1.75"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M16 11L17.4 14.1L20.8 14.5L18.3 16.8L19 20.2L16 18.5L13 20.2L13.7 16.8L11.2 14.5L14.6 14.1L16 11Z"
+                    stroke="#B8892D"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <CardHeader>
+                <CardTitle>Excellence</CardTitle>
+              </CardHeader>
+              <CardDescription>
+                We combine evidence-based psychiatry with thoughtful follow-up and strict
+                confidentiality.
+              </CardDescription>
+            </Card>
           </div>
 
           <LotusDivider className="my-12" />
@@ -128,6 +199,76 @@ export default function AboutPage() {
               </div>
             </div>
           </Card>
+        </Container>
+      </section>
+
+      {/* Visit Our Office — Google Map Location */}
+      <section className="bg-cream py-16 md:py-24">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-5 space-y-5">
+              <SectionHeading
+                eyebrow="Visit Our Office"
+                title="Short Hills, New Jersey"
+                description="In-person care in Short Hills and secure telehealth across New Jersey."
+                className="mb-4"
+              />
+
+              <Card hoverable={false} className="bg-sage-low border-sage-border space-y-4">
+                <div className="flex items-start gap-3">
+                  <MapPin className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="text-[15px] text-ink-muted">
+                    <div className="font-medium text-forest-deep">
+                      {siteConfig.contact.addressLine1}
+                    </div>
+                    <div>{siteConfig.contact.addressLine2}</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Phone className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="text-[15px] text-ink-muted">
+                    <div className="font-medium text-forest-deep">
+                      Main Line:{" "}
+                      <a
+                        href={siteConfig.contact.phoneHref}
+                        className="hover:text-gold transition-colors"
+                      >
+                        {siteConfig.contact.phoneDisplay}
+                      </a>
+                    </div>
+                    <div className="text-[13px] mt-0.5">
+                      Fax / Provider Referrals: {siteConfig.contact.faxDisplay}
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <div className="flex flex-wrap gap-3">
+                <Button href="/book-appointment" variant="primary">
+                  Book an Appointment
+                </Button>
+                <Button
+                  href="https://www.google.com/maps/search/?api=1&query=51+JFK+Parkway+Short+Hills+NJ+07078"
+                  variant="secondary"
+                >
+                  Open in Google Maps
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="rounded-3xl overflow-hidden border border-sage-border shadow-md bg-sage-low aspect-[16/10]">
+                <iframe
+                  title="Chinova Psychiatry & Wellness — 51 JFK Parkway, Short Hills, NJ 07078"
+                  src="https://www.google.com/maps?q=51+JFK+Parkway,+Short+Hills,+NJ+07078&output=embed"
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
     </>

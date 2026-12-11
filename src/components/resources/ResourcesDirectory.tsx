@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
 import type { Article } from "@/db/schema";
 import { cn } from "@/lib/utils";
@@ -60,30 +61,45 @@ export function ResourcesDirectory({ articles }: { articles: Article[] }) {
         {filtered.map((article) => {
           const minutes = estimateReadingTime(article.body);
           return (
-            <Card key={article.id} className="flex flex-col justify-between">
+            <Card
+              key={article.id}
+              padding="none"
+              className="overflow-hidden flex flex-col justify-between"
+            >
               <div>
-                <div className="flex items-center gap-2 text-[12px] font-medium text-gold mb-2.5">
-                  <span>{article.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 text-ink-muted">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                    {minutes} min read
-                  </span>
+                <div className="relative h-48 bg-sage-low border-b border-sage">
+                  <Image
+                    src={article.coverImageUrl ?? "/images/sanctuary-hero.png"}
+                    alt={article.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
                 </div>
-                <CardHeader>
-                  <CardTitle>{article.title}</CardTitle>
-                </CardHeader>
-                <CardDescription className="mb-6">
-                  {article.excerpt}
-                </CardDescription>
+                <div className="p-6 pb-4">
+                  <div className="flex items-center gap-2 text-[12px] font-medium text-gold-muted mb-2.5">
+                    <span>{article.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1 text-ink-muted">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      {minutes} min read
+                    </span>
+                  </div>
+                  <CardHeader>
+                    <CardTitle>{article.title}</CardTitle>
+                  </CardHeader>
+                  <CardDescription>{article.excerpt}</CardDescription>
+                </div>
               </div>
-              <Link
-                href={`/resources/${article.slug}`}
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-forest-deep hover:text-gold transition-colors"
-              >
-                <span>Read Article</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="px-6 py-4 border-t border-sage bg-sage-low/40">
+                <Link
+                  href={`/resources/${article.slug}`}
+                  className="inline-flex items-center gap-1.5 text-[14px] font-medium text-forest-deep hover:text-gold transition-colors"
+                >
+                  <span>Read Full Article</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </Card>
           );
         })}

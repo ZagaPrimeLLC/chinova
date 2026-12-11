@@ -19,10 +19,14 @@ export const metadata: Metadata = {
 };
 
 export default async function BookAppointmentPage() {
-  const [services, clinicians] = await Promise.all([
+  const [services, allClinicians] = await Promise.all([
     getCachedServices(),
     getCachedTeamMembers(),
   ]);
+
+  const clinicians = allClinicians.filter(
+    (c) => c.slug !== "licensed-clinical-social-worker"
+  );
 
   return (
     <section className="bg-cream py-14 md:py-20">

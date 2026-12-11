@@ -19,7 +19,7 @@ Your initial psychiatric evaluation at Chinova is a thorough, unhurried assessme
 - Careful review of prior treatments, medications, and whole-person health context
 - Collaborative discussion of diagnosis and clear next steps tailored to your life`,
     icon: "compass",
-    imageUrl: null,
+    imageUrl: "/images/service-evaluation.jpg",
     sortOrder: 1,
     isPublished: true,
     seoTitle: "Psychiatric Evaluation | Chinova Psychiatry & Wellness",
@@ -40,7 +40,7 @@ Led by board-certified psychiatric mental health nurse practitioner Ifeoma Nwafo
 - Regular follow-up appointments to monitor progress and adjust care thoughtfully
 - Close coordination with your therapist and referring providers when you consent`,
     icon: "heart-handshake",
-    imageUrl: null,
+    imageUrl: "/images/service-medication.jpg",
     sortOrder: 2,
     isPublished: true,
     seoTitle: "Medication Management | Chinova Psychiatry & Wellness",
@@ -59,7 +59,7 @@ Individual therapy sessions with our Licensed Clinical Social Worker (LCSW) give
 ### Working Together Under One Roof
 Because therapy and psychiatric care are offered together at Chinova, your treatment and counseling can work seamlessly in alignment with your goals.`,
     icon: "sprout",
-    imageUrl: null,
+    imageUrl: "/images/service-therapy.jpg",
     sortOrder: 3,
     isPublished: true,
     seoTitle: "Therapy & Counseling | Chinova Psychiatry & Wellness",
@@ -78,7 +78,7 @@ We offer secure, confidential video appointments from the comfort of your home�
 ### Availability Within 7 Days
 Ask about new patient appointments within 7 days, either in-person at 51 JFK Parkway in Short Hills or via telehealth across New Jersey.`,
     icon: "sun",
-    imageUrl: null,
+    imageUrl: "/images/service-telehealth.jpg",
     sortOrder: 4,
     isPublished: true,
     seoTitle: "Telehealth Visits | Chinova Psychiatry & Wellness",
@@ -97,7 +97,7 @@ At Chinova, you don't have to coordinate fragmented providers on your own. Our p
 ### For Referring Providers
 Physicians, therapists, and hospitals can fax referrals to **(908) 280-2064** or call **(908) 280-1337** for care coordination.`,
     icon: "users",
-    imageUrl: null,
+    imageUrl: "/images/service-coordinated.jpg",
     sortOrder: 5,
     isPublished: true,
     seoTitle: "Coordinated Care | Chinova Psychiatry & Wellness",
@@ -347,7 +347,7 @@ export const placeholderTeamMembers = [
       "Coordinated Care",
       "Telehealth Across NJ",
     ],
-    photoUrl: null,
+    photoUrl: "/images/clinician-ifeoma.jpg",
     sortOrder: 1,
     isPublished: true,
   },
@@ -445,79 +445,166 @@ export const placeholderFaqs = [
 
 export const placeholderArticleDrafts = [
   {
-    slug: "understanding-sleep-architecture-and-mood",
-    title: "The Role of Sleep in Emotional Balance & Recovery",
+    slug: "understanding-and-managing-depression-and-anxiety",
+    title: "Understanding Depression and Anxiety: Signs, Diagnosis, and Care",
     excerpt:
-      "Exploring how restorative sleep supports mood, focus, and daily steadiness—and when to seek clinical guidance.",
-    body: `Restorative sleep is one of the quietest yet most powerful pillars of mental health. When sleep becomes fragmented, emotional resilience often narrows—making everyday stressors feel much heavier than usual.
+      "How clinicians evaluate overlapping mood and worry symptoms—plus evidence-based therapy, medication management, and daily protective habits.",
+    body: `Depression and anxiety are among the most common reasons adults seek psychiatric support, and they frequently appear together. Understanding what is happening in your mind and body is the first step toward steadier ground.
 
-### Why Sleep & Mood Are Connected
-During a healthy night, your brain cycles through deep restorative stages and REM sleep, helping process emotional memories and regulate next-day mood and focus.
+### How Clinicians Evaluate & Diagnose
+An accurate diagnosis begins with an unhurried psychiatric evaluation rather than a rushed checklist. At Chinova, your provider reviews:
+- **Symptom duration and patterns:** How mood, worry, sleep, appetite, and concentration have shifted over weeks or months.
+- **Medical contributors:** Thyroid changes, vitamin deficiencies, sleep disorders, or medications that can mimic mood or anxiety symptoms.
+- **Life context:** Family, work, grief, and caregiving stressors that shape what you are carrying.
 
-### Gentle Foundations
-- **Consistent wake times:** Regular morning wake times help stabilize your natural circadian rhythm.
-- **Evening wind-down:** Step away from screens and bright light 30 minutes before bed.
-- **Clinical support:** If sleep problems persist, Chinova offers comprehensive evaluation and coordinated care in Short Hills, NJ and via telehealth.`,
-    category: "Integrative Wellness",
-    coverImageUrl: null,
+### Prevention & Daily Protective Habits
+While clinical depression and anxiety disorders are not caused by a lack of willpower, daily foundations help protect emotional resilience:
+- Keeping consistent wake and meal times to steady circadian and stress hormones
+- Limiting late-day caffeine and alcohol, both of which heighten nighttime anxiety and fragment sleep
+- Maintaining gentle movement and social connection, even in small doses
+
+### Treatment & Long-Term Management
+Most people respond best to a personalized combination of **individual therapy** (such as CBT or ACT to untangle worry cycles) and **thoughtful medication management** when clinically helpful. Regular follow-ups allow your provider to adjust care gently as your life evolves.`,
+    category: "Conditions & Care",
+    coverImageUrl: "/images/blog-depression-anxiety.jpg",
     publishedAt: new Date("2026-10-12T10:00:00Z"),
     isPublished: true,
-    seoTitle: "Sleep & Emotional Balance | Chinova Journal",
+    seoTitle: "Understanding Depression & Anxiety | Chinova Journal",
     seoDescription:
-      "How restorative sleep supports emotional regulation, focus, and daily steadiness.",
+      "How depression and anxiety are evaluated, managed, and supported with coordinated psychiatric care and therapy.",
   },
   {
-    slug: "preparing-for-your-first-psychiatric-consultation",
-    title: "What to Expect at Your First Psychiatric Evaluation",
+    slug: "adult-adhd-evaluation-and-daily-strategies",
+    title: "Adult ADHD & Focus: Evaluation, Treatment, and Practical Management",
     excerpt:
-      "Three simple steps to get started at Chinova—from calling to schedule to creating a personalized care plan.",
-    body: `Stepping into a first psychiatric appointment can feel vulnerable—especially if past visits felt rushed. At Chinova, our goal is simple: care that sees the whole you.
+      "Recognizing attention and executive-function patterns in adults, how comprehensive diagnosis works, and how treatment supports clarity.",
+    body: `Many adults spend years blaming themselves for missed deadlines, mental exhaustion, or feeling perpetually scattered before realizing attention differences may be part of the picture.
 
-### Three Simple Steps to Begin
-1. **Call to schedule:** Reach us at (908) 280-1337 or request an appointment online.
-2. **Meet your provider:** Ask about availability within 7 days, in person at our Short Hills office or online across New Jersey.
-3. **Create your care plan:** Work with your provider to find a treatment plan that fits your life.`,
-    category: "Practice Insights",
-    coverImageUrl: null,
+### How Adult ADHD Is Diagnosed
+Because anxiety, burnout, and sleep deprivation can all impair focus, careful differential diagnosis is essential. A thorough evaluation examines:
+- **Developmental and adult history:** When focus, organization, or restlessness challenges first appeared across school, work, and home life.
+- **Executive functioning:** Working memory, task initiation, time perception, and emotional regulation.
+- **Co-occurring concerns:** Ruling in or out overlapping anxiety, depression, or sleep problems.
+
+### Treatment & Practical Management
+Effective ADHD care combines **personalized medication management** (when appropriate and carefully monitored) with **behavioral and organizational strategies**:
+- Breaking multi-step projects into visible, 15-minute starting blocks
+- Externalizing reminders rather than relying on mental strain
+- Protecting sleep and nutrition so medication and focus strategies work smoothly
+
+### Coordinated Follow-Up
+With regular follow-up visits—in person in Short Hills or via telehealth across New Jersey—your provider fine-tunes your plan around your real work and family demands.`,
+    category: "Conditions & Care",
+    coverImageUrl: "/images/blog-adhd-focus.jpg",
     publishedAt: new Date("2026-10-20T10:00:00Z"),
     isPublished: true,
-    seoTitle: "Your First Psychiatric Evaluation | Chinova Journal",
+    seoTitle: "Adult ADHD Evaluation & Management | Chinova Journal",
     seoDescription:
-      "What to expect during your first psychiatric evaluation at Chinova Psychiatry & Wellness.",
+      "How adult ADHD is assessed, diagnosed, and managed through personalized psychiatric care.",
+  },
+  {
+    slug: "understanding-sleep-architecture-and-mood",
+    title: "Sleep Problems & Mental Health: Prevention, Assessment, and Recovery",
+    excerpt:
+      "Why insomnia and mood reinforce one another—and how structured sleep care and daily rhythm habits restore deeper rest.",
+    body: `Restorative sleep is one of the quietest yet most powerful pillars of mental health. When sleep becomes fragmented, emotional resilience narrows—and anxiety or low mood can further disrupt the night.
+
+### Identifying What Is Disrupting Sleep
+During a psychiatric evaluation for sleep problems, your clinician looks closely at:
+- **Sleep onset vs. maintenance:** Trouble falling asleep often points toward heightened evening arousal or circadian delay, while early-morning waking can accompany mood shifts or stress.
+- **Lifestyle & medical factors:** Caffeine timing, evening screen light, shift work, or underlying sleep apnea.
+
+### Preventing & Managing Insomnia Naturally
+- **Anchor your wake time:** Waking within the same 30-minute window daily is the strongest signal for your circadian clock.
+- **Protect a 30-minute wind-down:** Dim overhead lights and step away from work messages before bed.
+- **Reserve the bed for sleep:** If you are wide awake after 20 minutes, step into a dimly lit room until drowsiness returns.
+
+### Clinical Care When Habits Aren't Enough
+When chronic insomnia persists, **therapy and counseling** (including CBT-I principles) alongside **careful medication review** can help rebuild lasting sleep without relying on habit-forming shortcuts.`,
+    category: "Sleep & Wellness",
+    coverImageUrl: "/images/blog-sleep-restoration.jpg",
+    publishedAt: new Date("2026-10-28T10:00:00Z"),
+    isPublished: true,
+    seoTitle: "Sleep Problems & Mental Health Recovery | Chinova Journal",
+    seoDescription:
+      "How sleep problems are assessed, prevented, and managed alongside mental wellness.",
+  },
+  {
+    slug: "trauma-ptsd-and-stress-recovery-guide",
+    title: "Trauma, PTSD, and Chronic Stress: How Coordinated Care Helps You Heal",
+    excerpt:
+      "Recognizing nervous system responses after trauma or loss, and how trauma-informed therapy and psychiatry work together safely.",
+    body: `Unresolved trauma and prolonged stress can leave the nervous system stuck in high alert—long after the immediate danger has passed. Healing happens best when safety, pacing, and trust come first.
+
+### Recognizing Trauma & Stress Responses
+Trauma and PTSD do not look the same for everyone. Common signs include:
+- Intrusive memories, nightmares, or sudden emotional distress around reminders
+- Hypervigilance, difficulty relaxing, or feeling easily startled
+- Emotional numbness, withdrawal, or exhaustion from carrying grief and transitions alone
+
+### Trauma-Informed Evaluation & Treatment
+At Chinova, you never have to share more than feels safe in a first visit. Our **coordinated care** pairs:
+- **Individual counseling (LCSW):** Building grounding, nervous-system regulation, and coping skills before processing painful memories.
+- **Psychiatric medication management:** Thoughtful support when sleep disruption, panic, or severe mood symptoms make daily functioning overwhelming.
+
+### Supporting Recovery Day to Day
+Predictable routines, gentle boundaries, and safe social support help signal to your body that the present moment is secure.`,
+    category: "Conditions & Care",
+    coverImageUrl: "/images/blog-trauma-healing.jpg",
+    publishedAt: new Date("2026-11-04T10:00:00Z"),
+    isPublished: true,
+    seoTitle: "Trauma, PTSD & Coordinated Care | Chinova Journal",
+    seoDescription:
+      "How trauma and PTSD are gently evaluated and treated through coordinated psychiatric care and therapy.",
   },
   {
     slug: "coordinated-psychiatric-and-therapy-care",
-    title: "Why Psychiatric Care & Therapy Work Better Under One Roof",
+    title: "Medication Management & Therapy Under One Roof: What to Expect",
     excerpt:
-      "How coordinated medication management and counseling support whole-person mental wellness.",
-    body: `Too often, patients are left to coordinate between separate clinics for medication and therapy. At Chinova, psychiatric care and therapy live under one roof.
+      "How coordinated care between your psychiatric provider and licensed therapist simplifies treatment and improves continuity.",
+    body: `Too often, patients are left to coordinate between separate clinics for medication and counseling. At Chinova Psychiatry & Wellness, psychiatric care and therapy work together under one roof.
 
-### Coordinated Care Around Your Needs
-When your psychiatric provider and licensed therapist collaborate, adjustments to medication and insights from counseling reinforce each other—helping you feel understood as a whole person rather than a set of disconnected appointments.`,
-    category: "Care Guidance",
-    coverImageUrl: null,
-    publishedAt: new Date("2026-10-28T10:00:00Z"),
+### How Coordinated Care Works
+1. **Comprehensive Psychiatric Evaluation:** Meet with our board-certified PMHNP to review your symptoms, medical history, and goals.
+2. **Personalized Medication Management:** When medication is helpful, options are explained clearly, started conservatively, and monitored through regular follow-ups.
+3. **Individual Therapy & Counseling:** Work with our Licensed Clinical Social Worker (LCSW) to build practical coping skills, process stress, and strengthen emotional wellness.
+
+### In-Person in Short Hills & Telehealth Across NJ
+Whether you prefer visiting our Short Hills office or connecting via secure video telehealth from home, your care team stays aligned—and referring providers can coordinate seamlessly via **(908) 280-2064**.`,
+    category: "Our Services",
+    coverImageUrl: "/images/blog-coordinated-care.jpg",
+    publishedAt: new Date("2026-11-10T10:00:00Z"),
     isPublished: true,
-    seoTitle: "Coordinated Care Under One Roof | Chinova Journal",
+    seoTitle: "Coordinated Psychiatric & Therapy Care | Chinova Journal",
     seoDescription:
-      "How integrated psychiatric care and therapy support whole-person mental wellness.",
+      "What to expect from integrated medication management and therapy under one roof at Chinova.",
   },
   {
-    slug: "navigating-stress-grief-and-life-transitions",
-    title: "Carrying Heavy Seasons: Support for Stress, Grief & Transitions",
+    slug: "postpartum-mood-disorders-recognition-and-support",
+    title: "Postpartum Mood Disorders: Early Signs, Prevention, and Treatment",
     excerpt:
-      "You don't have to carry it alone—how compassionate outpatient care helps during times of loss or change.",
-    body: `Whether you are navigating family stress, workplace burnout, caregiving, or bereavement, prolonged pressure can quietly wear down your emotional reserves.
+      "Distinguishing common baby blues from postpartum depression or anxiety—and how flexible telehealth care supports new parents.",
+    body: `Welcoming a baby brings profound physical, hormonal, and emotional shifts. While brief tearfulness ("baby blues") often eases within two weeks, persistent sadness, panic, or intrusive worries deserve attentive clinical care.
 
-### Reaching Out Early
-Speaking with a clinician doesn't require being in crisis. An unhurried conversation can help you sort through what you're carrying and build practical support that fits your real life.`,
-    category: "Mind & Balance",
-    coverImageUrl: null,
-    publishedAt: new Date("2026-11-04T10:00:00Z"),
+### Recognizing Postpartum Mood & Anxiety
+Signs that warrant speaking with a psychiatric provider include:
+- Persistent overwhelm, sadness, or feeling detached from yourself or your baby beyond two weeks
+- Racing, intrusive "what if" fears that make it hard to rest even when your baby sleeps
+- Severe irritability, guilt, or feeling unable to cope with daily care
+
+### Protective Steps & Early Prevention
+- Protecting even one uninterrupted 4- to 5-hour stretch of sleep with partner or family support
+- Scheduling a proactive mental health check-in during pregnancy or early postpartum if you have a prior history of mood or anxiety shifts
+
+### Compassionate, Accessible Treatment
+Postpartum mood disorders respond very well to **individual counseling** and, when needed, **carefully selected medication**. Our **telehealth visits across New Jersey** let you receive care without packing up a newborn for a commute.`,
+    category: "Conditions & Care",
+    coverImageUrl: "/images/blog-postpartum-care.jpg",
+    publishedAt: new Date("2026-11-15T10:00:00Z"),
     isPublished: true,
-    seoTitle: "Support for Stress, Grief & Transitions | Chinova Journal",
+    seoTitle: "Postpartum Mood Disorders Guide | Chinova Journal",
     seoDescription:
-      "Compassionate outpatient support for stress, grief, and major life transitions.",
+      "Early signs, prevention, and compassionate treatment for postpartum mood and anxiety disorders.",
   },
 ];
 
@@ -530,7 +617,7 @@ export const placeholderSiteSettings = [
       phone: "(908) 280-1337",
       whatsapp: "(908) 280-1337",
       fax: "(908) 280-2064",
-      email: "care@chinovapsychiatry.example", // [PLACEHOLDER]
+      email: "talktosupport@chinovapsychiatry.com",
       addressLine1: "51 JFK Parkway, First Floor West",
       addressLine2: "Short Hills, NJ 07078",
     },
