@@ -19,7 +19,7 @@ export async function generateMetadata({
 
   const title = service.seoTitle ?? service.title;
   const description = service.seoDescription ?? service.shortDescription;
-  const imageUrl = service.imageUrl ?? "/opengraph-image";
+  const imageUrl = service.imageUrl ?? "/opengraph-image.png";
 
   return {
     title,

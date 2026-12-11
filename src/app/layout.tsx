@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: `${siteConfig.name} — ${siteConfig.tagline}`,
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} — Psychiatric Care & Therapy in Short Hills, NJ`,
     description: siteConfig.description,
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
 

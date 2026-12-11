@@ -12,20 +12,20 @@ In Workers Builds use:
 - Build command: `npx opennextjs-cloudflare build`
 - Deploy command: `npx opennextjs-cloudflare deploy`
 
-## Required settings
+## Settings
 
-Set these in the Cloudflare dashboard, as build variables and as Worker secrets:
+`NEXT_PUBLIC_SITE_URL` is set as a build variable in Cloudflare and in `wrangler.jsonc`.
 
-- `DATABASE_URL` (pooled Postgres connection string). The build prerenders pages from the database, so it fails without it.
-- `AUTH_SECRET`
+`DATABASE_URL` and `AUTH_SECRET` are optional for now:
 
-`NEXT_PUBLIC_SITE_URL` must also be set as a build variable. Runtime values that are not secret live in `wrangler.jsonc`.
+- Without `DATABASE_URL` the public site is built from `src/content/placeholders.ts` (the same content the seed script writes). The booking and contact forms answer with a "please call" message, newsletter signup is closed, and `/admin` redirects to the home page.
+- With both set (as build variables and as Worker secrets) the site reads from the database and `/admin` and the forms work.
 
-For local preview, create `.dev.vars` (not committed) with the same keys plus `NEXTJS_ENV=production`.
+For local preview, create `.dev.vars` (not committed) with `NEXTJS_ENV=production` plus any of the keys above.
 
 ## Notes
 
 - Cache Components need a real incremental cache. This project uses Workers KV (`NEXT_INC_CACHE_KV`). With no cache configured, every page returns 500.
-- The compressed Worker is about 3.5 MiB. The Workers Free limit is 3 MiB, so this needs the Workers Paid plan.
+- The compressed Worker is about 2.5 MiB with minification on. The Workers Free limit is 3 MiB. The social preview image is a static PNG because generating it at runtime added about 0.6 MiB.
 - No tag cache is configured yet, so content edited in `/admin` appears when the cache entry expires, not instantly. Add a D1 tag cache to fix that.
 - Image uploads in `/admin/content` still use Vercel Blob and fall back to pasting a URL when `BLOB_READ_WRITE_TOKEN` is unset.

@@ -74,7 +74,7 @@ export default async function HomePage() {
     description: siteConfig.description,
     url: baseUrl,
     logo: `${baseUrl}/icon.png`,
-    image: `${baseUrl}/opengraph-image`,
+    image: `${baseUrl}/opengraph-image.png`,
     telephone: siteConfig.contact.phoneDisplay,
     faxNumber: siteConfig.contact.faxDisplay,
     email: siteConfig.contact.email,

@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { getDb, newsletterSubscribers } from "@/lib/db";
+import { hasDatabase } from "@/lib/db/static-content";
 
 const newsletterSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
@@ -24,6 +25,13 @@ export async function subscribeToNewsletter(
     return {
       status: "error",
       message: parsed.error.issues[0]?.message ?? "Please enter a valid email address.",
+    };
+  }
+
+  if (!hasDatabase()) {
+    return {
+      status: "error",
+      message: "Newsletter signup is not open yet. Please check back soon.",
     };
   }
 

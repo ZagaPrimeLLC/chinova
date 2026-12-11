@@ -26,7 +26,7 @@ export async function generateMetadata({
 
   const title = article.seoTitle ?? article.title;
   const description = article.seoDescription ?? article.excerpt;
-  const imageUrl = article.coverImageUrl ?? "/opengraph-image";
+  const imageUrl = article.coverImageUrl ?? "/opengraph-image.png";
 
   return {
     title,
@@ -73,7 +73,7 @@ async function ArticleDetailContent({
     ? article.coverImageUrl.startsWith("http")
       ? article.coverImageUrl
       : `${baseUrl}${article.coverImageUrl}`
-    : `${baseUrl}/opengraph-image`;
+    : `${baseUrl}/opengraph-image.png`;
 
   const articleJsonLd = {
     "@context": "https://schema.org",

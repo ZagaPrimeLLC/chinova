@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { siteConfig } from "@/config/site";
+import { hasDatabase } from "@/lib/db/static-content";
 import { appointmentRequests, getDb } from "@/lib/db";
 import { appointmentSchema } from "@/lib/validations/forms";
 import { validateSubmissionSecurity } from "@/lib/security/spam";
@@ -8,6 +10,16 @@ import {
 } from "@/lib/email/mailer";
 
 export async function POST(request: Request) {
+  if (!hasDatabase()) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: `Online appointment requests are not open yet. Please call our practice at ${siteConfig.contact.phoneDisplay}.`,
+      },
+      { status: 503 }
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
