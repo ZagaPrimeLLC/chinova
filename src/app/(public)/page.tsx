@@ -66,13 +66,19 @@ export default async function HomePage() {
   const featuredClinician =
     teamMembers.find((m) => m.slug === "ifeoma-nwafor") ?? teamMembers[0];
 
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
+    "@type": ["MedicalClinic", "LocalBusiness"],
     name: siteConfig.name,
     description: siteConfig.description,
-    url: siteConfig.url,
+    url: baseUrl,
+    logo: `${baseUrl}/icon.png`,
+    image: `${baseUrl}/opengraph-image`,
     telephone: siteConfig.contact.phoneDisplay,
+    faxNumber: siteConfig.contact.faxDisplay,
+    email: siteConfig.contact.email,
+    areaServed: "New Jersey",
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.contact.addressLine1,
@@ -82,11 +88,26 @@ export default async function HomePage() {
       addressCountry: "US",
     },
     medicalSpecialty: "Psychiatric",
+    availableService: services.map((s) => ({
+      "@type": "MedicalTherapy",
+      name: s.title,
+      description: s.shortDescription,
+      url: `${baseUrl}/services/${s.slug}`,
+    })),
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: baseUrl,
+    description: siteConfig.description,
   };
 
   return (
     <>
       <JsonLd data={localBusinessSchema} />
+      <JsonLd data={websiteSchema} />
 
       {/* SECTION 1: FULL-BLEED PHOTO HERO */}
       <section className="relative w-full min-h-[600px] lg:min-h-[680px] flex items-center bg-forest-deep text-cream overflow-hidden pt-20 pb-36 lg:pt-28 lg:pb-44">

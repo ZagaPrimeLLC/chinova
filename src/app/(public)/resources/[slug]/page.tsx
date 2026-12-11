@@ -24,15 +24,35 @@ export async function generateMetadata({
   const article = await getCachedArticleBySlug(slug);
   if (!article) return { title: "Article Not Found" };
 
+  const title = article.seoTitle ?? article.title;
+  const description = article.seoDescription ?? article.excerpt;
+  const imageUrl = article.coverImageUrl ?? "/opengraph-image";
+
   return {
-    title: article.seoTitle ?? article.title,
-    description: article.seoDescription ?? article.excerpt,
+    title,
+    description,
     alternates: { canonical: `/resources/${article.slug}` },
     openGraph: {
-      title: article.seoTitle ?? `${article.title} | ${siteConfig.name}`,
-      description: article.seoDescription ?? article.excerpt,
+      title: `${title} | ${siteConfig.name}`,
+      description,
       type: "article",
+      publishedTime: article.publishedAt?.toISOString(),
       url: `/resources/${article.slug}`,
+      siteName: siteConfig.name,
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      images: [imageUrl],
     },
   };
 }
@@ -47,15 +67,38 @@ async function ArticleDetailContent({
   if (!article) notFound();
 
   const minutes = estimateReadingTime(article.body);
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
+  const articleUrl = `${baseUrl}/resources/${article.slug}`;
+  const ogImage = article.coverImageUrl
+    ? article.coverImageUrl.startsWith("http")
+      ? article.coverImageUrl
+      : `${baseUrl}${article.coverImageUrl}`
+    : `${baseUrl}/opengraph-image`;
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
+    image: [ogImage],
     datePublished: article.publishedAt?.toISOString(),
+    dateModified: article.publishedAt?.toISOString(),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+    author: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: baseUrl,
+    },
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/icon.png`,
+      },
     },
   };
 

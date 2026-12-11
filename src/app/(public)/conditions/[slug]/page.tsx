@@ -17,14 +17,31 @@ export async function generateMetadata({
   const condition = await getCachedConditionBySlug(slug);
   if (!condition) return { title: "Condition Not Found" };
 
+  const title = condition.seoTitle ?? condition.title;
+  const description = condition.seoDescription ?? condition.shortDescription;
+
   return {
-    title: condition.seoTitle ?? condition.title,
-    description: condition.seoDescription ?? condition.shortDescription,
+    title,
+    description,
     alternates: { canonical: `/conditions/${condition.slug}` },
     openGraph: {
-      title: condition.seoTitle ?? `${condition.title} | ${siteConfig.name}`,
-      description: condition.seoDescription ?? condition.shortDescription,
+      title: `${title} | ${siteConfig.name}`,
+      description,
       url: `/conditions/${condition.slug}`,
+      images: [
+        {
+          url: "/images/conditions-hero.jpg",
+          width: 1200,
+          height: 630,
+          alt: condition.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      images: ["/images/conditions-hero.jpg"],
     },
   };
 }

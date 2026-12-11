@@ -17,14 +17,32 @@ export async function generateMetadata({
   const service = await getCachedServiceBySlug(slug);
   if (!service) return { title: "Service Not Found" };
 
+  const title = service.seoTitle ?? service.title;
+  const description = service.seoDescription ?? service.shortDescription;
+  const imageUrl = service.imageUrl ?? "/opengraph-image";
+
   return {
-    title: service.seoTitle ?? service.title,
-    description: service.seoDescription ?? service.shortDescription,
+    title,
+    description,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: service.seoTitle ?? `${service.title} | ${siteConfig.name}`,
-      description: service.seoDescription ?? service.shortDescription,
+      title: `${title} | ${siteConfig.name}`,
+      description,
       url: `/services/${service.slug}`,
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: service.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      images: [imageUrl],
     },
   };
 }

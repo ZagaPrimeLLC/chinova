@@ -26,12 +26,52 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  keywords: [
+    "Chinova Psychiatry & Wellness",
+    "psychiatrist Short Hills NJ",
+    "PMHNP New Jersey",
+    "telehealth psychiatry NJ",
+    "medication management Short Hills",
+    "mental health therapy New Jersey",
+    "anxiety and depression treatment NJ",
+    "ADHD evaluation New Jersey",
+  ],
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    shortcut: "/icon.png",
+    apple: "/apple-icon.png",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: siteConfig.name,
+    title: `${siteConfig.name} — Psychiatric Care & Therapy in Short Hills, NJ`,
     description: siteConfig.description,
     type: "website",
     locale: "en_US",
     siteName: siteConfig.name,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — ${siteConfig.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — Psychiatric Care & Therapy in Short Hills, NJ`,
+    description: siteConfig.description,
+    images: ["/opengraph-image"],
   },
 };
 
