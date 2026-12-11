@@ -85,9 +85,9 @@ export default async function HomePage() {
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.contact.addressLine1,
-      addressLocality: "San Francisco",
-      addressRegion: "CA",
-      postalCode: "94108",
+      addressLocality: "Short Hills",
+      addressRegion: "NJ",
+      postalCode: "07078",
       addressCountry: "US",
     },
     medicalSpecialty: "Psychiatric",
@@ -423,13 +423,13 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* SECTION 8: HOW IT WORKS (4 STEPS) */}
+      {/* SECTION 8: GETTING STARTED (THREE SIMPLE STEPS + INSURANCE) */}
       <section className="bg-cream py-16 md:py-24">
         <Container>
           <SectionHeading
-            eyebrow="Your Intake Journey"
-            title="How your care begins"
-            description="A clear, supportive process designed to ease uncertainty from your very first inquiry."
+            eyebrow="Getting Started"
+            title="Three simple steps"
+            description="Accepting new patients — ask about appointments within 7 days, in person in Short Hills or via telehealth across New Jersey."
             align="center"
             className="mb-14"
           />
@@ -439,27 +439,22 @@ export default async function HomePage() {
               aria-hidden="true"
               className="hidden lg:block absolute top-7 left-12 right-12 h-px bg-gold/35"
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
               {[
                 {
                   step: "01",
-                  title: "Reach out",
-                  body: "Submit a brief, confidential appointment request online or call our practice directly.",
+                  title: "Call to schedule",
+                  body: "Reach us at (908) 280-1337 or submit a confidential appointment request online.",
                 },
                 {
                   step: "02",
-                  title: "First consultation",
-                  body: "Meet in-person or via secure video for an unhurried initial evaluation.",
+                  title: "Meet your provider",
+                  body: "Ask about availability within 7 days, in person in Short Hills or via secure telehealth.",
                 },
                 {
                   step: "03",
-                  title: "Personalised plan",
-                  body: "Co-create a clear, evidence-grounded plan tailored to your goals and pace.",
-                },
-                {
-                  step: "04",
-                  title: "Ongoing support",
-                  body: "Receive steady follow-ups and thoughtful adjustments as your needs evolve.",
+                  title: "Create your care plan",
+                  body: "Work with your provider to find a treatment plan that fits your life.",
                 },
               ].map((item) => (
                 <div
@@ -469,16 +464,34 @@ export default async function HomePage() {
                   <div className="w-14 h-14 rounded-full bg-cream border-2 border-gold text-forest-deep font-serif text-[20px] flex items-center justify-center mb-5 shadow-sm">
                     {item.step}
                   </div>
-                  <h3 className="font-serif text-[21px] text-forest-deep font-medium mb-2">
+                  <h3 className="font-serif text-[22px] text-forest-deep font-medium mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-[14px] text-ink-muted leading-relaxed">
+                  <p className="text-[14px] text-ink-muted leading-relaxed max-w-xs">
                     {item.body}
                   </p>
                 </div>
               ))}
             </div>
           </div>
+
+          <Card hoverable={false} className="mt-14 bg-sage-low border-sage-border">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div>
+                <Eyebrow className="mb-2">Insurance &amp; Payment</Eyebrow>
+                <h3 className="font-serif text-[22px] text-forest-deep font-medium mb-2">
+                  Accepted Insurance Plans
+                </h3>
+                <p className="text-[14px] text-ink-muted max-w-2xl">
+                  {siteConfig.acceptedInsurance.join(" · ")}. Please verify your
+                  specific plan before scheduling. Self-pay available.
+                </p>
+              </div>
+              <Button href="/book-appointment" variant="primary" className="shrink-0">
+                Request Appointment
+              </Button>
+            </div>
+          </Card>
         </Container>
       </section>
 

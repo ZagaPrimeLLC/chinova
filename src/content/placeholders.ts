@@ -1,487 +1,444 @@
 /**
  * Central content dataset for Chinova Psychiatry & Wellness.
- * Used by `npm run db:seed` to populate initial database records.
- *
- * All content is warm, respectful, non-alarmist, and free of diagnostic guarantees.
- * Sample team bios and contact details can be edited anytime in /admin.
+ * Sourced from the official Chinova Psychiatry & Wellness brochure PDF
+ * and editorial wellness resources. Used by `npm run db:seed`.
  */
 
 export const placeholderServices = [
   {
     slug: "psychiatric-evaluation",
-    title: "Comprehensive Psychiatric Evaluation",
+    title: "Psychiatric Evaluation",
     shortDescription:
-      "An unhurried 60–90 minute initial consultation to understand your history, goals, and whole-person context.",
-    body: `## Thoughtful Assessment, Never Rushed
+      "A thorough assessment of symptoms, history, needs, and treatment goals.",
+    body: `## Care That Sees the Whole You
 
-Your first visit at Chinova is designed to feel calm and unhurried. Rather than a checklist, we take time to listen to your story, life context, sleep, physical health, and personal priorities.
+Your initial psychiatric evaluation at Chinova is a thorough, unhurried assessment of your symptoms, medical and personal history, current stressors, and treatment goals.
 
 ### What to Expect
-- A private, confidential conversation in-person or via secure video
-- Careful review of medical history, previous treatments, and current stressors
-- A collaborative care plan tailored to your goals—never a one-size-fits-all protocol
-
-### After Your Evaluation
-You will leave with a clear summary of our clinical impressions, practical options to consider, and space to ask every question on your mind before deciding on next steps.`,
+- Available in-person at our Short Hills, NJ office or via secure telehealth across New Jersey
+- Careful review of prior treatments, medications, and whole-person health context
+- Collaborative discussion of diagnosis and clear next steps tailored to your life`,
     icon: "compass",
     imageUrl: null,
     sortOrder: 1,
     isPublished: true,
-    seoTitle: "Comprehensive Psychiatric Evaluation | Chinova Psychiatry & Wellness",
+    seoTitle: "Psychiatric Evaluation | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Unhurried, confidential psychiatric evaluations in-person and online at Chinova Psychiatry & Wellness.",
+      "A thorough psychiatric assessment of symptoms, history, needs, and treatment goals in Short Hills, NJ and via NJ telehealth.",
   },
   {
     slug: "medication-management",
-    title: "Thoughtful Medication Management",
+    title: "Medication Management",
     shortDescription:
-      "Evidence-grounded prescribing with careful attention to comfort, side effects, and long-term balance.",
-    body: `## Precision Prescribing & Ongoing Support
+      "Personalized treatment and regular follow-ups to monitor progress and adjust care.",
+    body: `## Careful Prescribing & Ongoing Follow-Up
 
-When medication is part of your care plan, we take a conservative, transparent approach—explaining options clearly and monitoring progress closely.
+Led by board-certified psychiatric mental health nurse practitioner Ifeoma Nwafor, APRN, PMHNP-BC, LSW, our medication management combines clinical precision with an understanding of family, work, and life stress.
 
 ### Our Approach
-- Clear discussion of benefits, alternatives, and potential side effects
-- Regular follow-up appointments to adjust gently over time
-- Coordination with your primary care physician or therapist when you consent
-
-### Deprescribing & Second Opinions
-If you are currently taking medication that no longer feels helpful or causes unwanted side effects, we also offer careful medication reviews and supported tapering plans.`,
+- Personalized treatment plans with clear explanations of benefits and potential side effects
+- Regular follow-up appointments to monitor progress and adjust care thoughtfully
+- Close coordination with your therapist and referring providers when you consent`,
     icon: "heart-handshake",
     imageUrl: null,
     sortOrder: 2,
     isPublished: true,
     seoTitle: "Medication Management | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Personalized, conservative psychiatric medication management with ongoing follow-up care.",
+      "Personalized psychiatric medication management and regular follow-ups in Short Hills, NJ and online.",
   },
   {
-    slug: "individual-psychotherapy",
-    title: "Individual Psychotherapy",
+    slug: "therapy-and-counseling",
+    title: "Therapy & Counseling",
     shortDescription:
-      "Supportive, structured therapy to build emotional resilience, clarity, and sustainable daily rhythms.",
-    body: `## A Safe Space for Reflection & Growth
+      "Individual sessions with our licensed therapist to build coping skills and support emotional wellness.",
+    body: `## Supportive, Coordinated Counseling
 
-Therapy at Chinova integrates evidence-based modalities—including cognitive behavioural therapy (CBT), acceptance and commitment therapy (ACT), psychodynamic insight, and mindfulness-informed approaches—paced to your comfort.
+Individual therapy sessions with our Licensed Clinical Social Worker (LCSW) give you a confidential space to build practical coping skills, process life transitions, and strengthen emotional wellness.
 
-### Focus Areas
-- Navigating anxiety, low mood, grief, and life transitions
-- Building practical coping tools and healthier boundaries
-- Developing self-compassion without clinical jargon
-
-### Continuity of Care
-Therapy can stand alone or work seamlessly alongside psychiatric medication management under one coordinated roof.`,
+### Working Together Under One Roof
+Because therapy and psychiatric care are offered together at Chinova, your treatment and counseling can work seamlessly in alignment with your goals.`,
     icon: "sprout",
     imageUrl: null,
     sortOrder: 3,
     isPublished: true,
-    seoTitle: "Individual Psychotherapy | Chinova Psychiatry & Wellness",
+    seoTitle: "Therapy & Counseling | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Warm, confidential individual psychotherapy tailored to your pace and personal goals.",
+      "Individual therapy and counseling sessions with a licensed clinical social worker at Chinova Psychiatry & Wellness.",
   },
   {
-    slug: "adolescent-care",
-    title: "Adolescent & Young Adult Care",
+    slug: "telehealth-visits",
+    title: "Telehealth Visits",
     shortDescription:
-      "Gentle, developmentally attuned psychiatric and therapeutic support for teens, university students, and families.",
-    body: `## Supporting Emerging Independence
+      "Secure video appointments from the comfort of your home across New Jersey.",
+    body: `## Flexible Care Wherever You Are in New Jersey
 
-Adolescence and early adulthood bring intense academic, social, and identity transitions. We partner with young people (ages 14+) and their families with warmth, discretion, and respect.
+We offer secure, confidential video appointments from the comfort of your home—ideal for busy schedules, caregiving responsibilities, or preferring care from your own quiet space.
 
-### How We Help
-- Careful evaluation of mood, anxiety, school stress, and attention differences
-- Collaborative family check-ins that honour a young person's growing autonomy
-- Coordination with school counsellors or university support services when helpful`,
-    icon: "users",
+### Availability Within 7 Days
+Ask about new patient appointments within 7 days, either in-person at 51 JFK Parkway in Short Hills or via telehealth across New Jersey.`,
+    icon: "sun",
     imageUrl: null,
     sortOrder: 4,
     isPublished: true,
-    seoTitle: "Adolescent & Young Adult Care | Chinova Psychiatry & Wellness",
+    seoTitle: "Telehealth Visits | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Compassionate mental health care for adolescents, young adults, and families.",
+      "Secure online telepsychiatry and therapy appointments across New Jersey.",
   },
   {
-    slug: "integrative-wellness",
-    title: "Integrative Lifestyle Medicine",
+    slug: "coordinated-care",
+    title: "Coordinated Care",
     shortDescription:
-      "Whole-person support connecting nervous system regulation, nutrition, movement, and sustainable daily rhythm.",
-    body: `## Supporting Mind and Body Together
+      "Psychiatric and therapy services working together around your needs.",
+    body: `## Psychiatric Care & Therapy Under One Roof
 
-Mental well-being is deeply connected to stress physiology, nutrition, movement, and daily habits. Our integrative care complements clinical treatment with practical, realistic lifestyle guidance.
+At Chinova, you don't have to coordinate fragmented providers on your own. Our psychiatric provider and licensed therapist collaborate around your needs so medication management and counseling reinforce each other.
 
-### Areas We Explore
-- Nervous system regulation and stress recovery practices
-- Nutritional and metabolic factors that influence mood and energy
-- Sustainable routines that fit real work and family life`,
-    icon: "sun",
+### For Referring Providers
+Physicians, therapists, and hospitals can fax referrals to **(908) 280-2064** or call **(908) 280-1337** for care coordination.`,
+    icon: "users",
     imageUrl: null,
     sortOrder: 5,
     isPublished: true,
-    seoTitle: "Integrative Lifestyle Medicine | Chinova Psychiatry & Wellness",
+    seoTitle: "Coordinated Care | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Holistic psychiatric wellness focusing on stress recovery, mind-body balance, and sustainable habits.",
-  },
-  {
-    slug: "sleep-restoration",
-    title: "Sleep Architecture Restoration",
-    shortDescription:
-      "Targeted, non-habit-forming strategies and clinical care for insomnia, circadian disruption, and chronic fatigue.",
-    body: `## Rebuilding Restorative Sleep
-
-Sleep is often the first pillar to suffer during prolonged stress—and one of the most powerful levers for emotional recovery.
-
-### Our Sleep Care Includes
-- Cognitive Behavioural Therapy for Insomnia (CBT-I), the gold-standard non-medication approach
-- Circadian rhythm assessment for shift work, travel, or delayed sleep schedules
-- Careful review of medical or medication factors affecting sleep quality`,
-    icon: "moon",
-    imageUrl: null,
-    sortOrder: 6,
-    isPublished: true,
-    seoTitle: "Sleep Architecture Restoration | Chinova Psychiatry & Wellness",
-    seoDescription:
-      "Evidence-based care for insomnia, circadian disruption, and restorative sleep recovery.",
+      "Integrated psychiatric and therapy services working together around your needs in Short Hills, NJ.",
   },
 ];
 
 export const placeholderConditions = [
   {
-    slug: "anxiety-and-worry",
-    title: "Anxiety & Persistent Worry",
+    slug: "depression-and-anxiety",
+    title: "Depression and Anxiety",
     shortDescription:
-      "Gentle, structured support when worry, tension, or overwhelm begins to interfere with rest and daily life.",
-    body: `## Understanding Anxiety with Compassion
+      "Compassionate evaluation, therapy, and medication support for persistent sadness, worry, panic, or overwhelm.",
+    body: `## Steady Support for Mood & Anxiety
 
-Anxiety can show up as racing thoughts, physical restlessness, panic episodes, or an exhausting sense of always being on alert. You deserve care that addresses both the mind and the nervous system.
+Depression and anxiety often overlap—making sleep, concentration, work, and relationships feel heavier than they should. At Chinova, we take time to understand the full picture of what you are carrying.
 
-### How Chinova Supports You
-We combine calm diagnostic clarity—ruling out medical contributors like thyroid or sleep issues—with practical therapy and, when appropriate, thoughtfully paced medication options.`,
+### How We Help
+- Thorough psychiatric evaluation to clarify mood and anxiety patterns
+- Coordinated medication management and individual counseling under one roof`,
     signs: [
-      "Persistent worry that feels difficult to quiet",
-      "Muscle tension, restlessness, or trouble unwinding",
-      "Difficulty concentrating or feeling easily fatigued",
-      "Disrupted sleep or waking up already feeling on edge",
+      "Persistent sadness, emptiness, or loss of interest in daily life",
+      "Constant worry, restlessness, or racing thoughts",
+      "Changes in sleep, appetite, or daily energy",
+      "Difficulty concentrating or feeling overwhelmed by routine tasks",
     ],
     whenToSeekHelp:
-      "Consider reaching out if worry is consistently affecting your sleep, work, relationships, or sense of peace. If you are in immediate crisis, please dial 988 or contact local emergency services.",
+      "You don't have to carry it alone. Reach out at (908) 280-1337 or request an appointment online. Need immediate help? Call or text 988 for crisis support, or call 911 in an emergency.",
     relatedServiceIds: [] as string[],
     sortOrder: 1,
     isPublished: true,
-    seoTitle: "Anxiety Support | Chinova Psychiatry & Wellness",
+    seoTitle: "Depression & Anxiety Care | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Compassionate, personalized psychiatric and therapeutic care for anxiety and persistent worry.",
+      "Psychiatric care and therapy for depression and anxiety in Short Hills, NJ and via NJ telehealth.",
   },
   {
-    slug: "depression-and-mood",
-    title: "Depression & Low Mood",
+    slug: "adhd-and-behavioral-concerns",
+    title: "ADHD and Behavioral Concerns",
     shortDescription:
-      "Respectful, steady care for persistent sadness, emotional numbness, or loss of energy and interest.",
-    body: `## Finding Footing Again
+      "Thoughtful assessment and personalized treatment for attention differences, impulsivity, and executive function.",
+    body: `## Clarity & Practical Support
 
-Low mood and depression can make even small daily tasks feel heavy. At Chinova, we work alongside you at a steady, manageable pace—without pressure or judgment.
-
-### Our Perspective
-Depression is not a personal failing. Whether it arrived gradually or after a major life change, thoughtful clinical support can help restore energy, clarity, and connection.`,
+Attention and behavioral concerns can affect school, career momentum, and family dynamics. We look closely at your history and daily context to build a balanced, sustainable care plan.`,
     signs: [
-      "Ongoing heaviness, sadness, or emotional flatness",
-      "Loss of interest in activities you usually care about",
-      "Changes in sleep patterns, appetite, or energy",
-      "Feelings of guilt, overwhelm, or difficulty making decisions",
+      "Ongoing difficulty focusing, organizing, or completing tasks",
+      "Restlessness, impulsivity, or feeling mentally scattered",
+      "Time management challenges and chronic overwhelm",
+      "Behavioral or emotional regulation difficulties",
     ],
     whenToSeekHelp:
-      "Reaching out early can make support feel less daunting. If you ever experience thoughts of self-harm, please seek immediate help by dialing 988 or visiting the nearest emergency room.",
+      "If attention or behavioral challenges are interfering with work, school, or relationships, schedule an evaluation to explore your options.",
     relatedServiceIds: [] as string[],
     sortOrder: 2,
     isPublished: true,
-    seoTitle: "Depression & Mood Care | Chinova Psychiatry & Wellness",
+    seoTitle: "ADHD & Behavioral Concerns | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Private, individualized care for depression and mood concerns in a calm clinical setting.",
+      "Evaluation and coordinated treatment for ADHD and behavioral concerns in Short Hills, NJ.",
   },
   {
-    slug: "adult-adhd",
-    title: "Adult ADHD & Focus",
+    slug: "bipolar-disorder",
+    title: "Bipolar Disorder",
     shortDescription:
-      "Clear, thorough evaluation and practical strategies for attention, executive function, and mental fatigue.",
-    body: `## Clarity Beyond Labels
+      "Careful diagnostic clarity, mood stabilization, and ongoing partnership for long-term balance.",
+    body: `## Personalized Care for Mood Stability
 
-Many adults navigate years of chronic overwhelm, missed details, or burnout before exploring whether attention differences play a role. Our evaluations look at your full developmental and current history carefully.
-
-### What Care Looks Like
-We pair structured diagnostic assessment with executive-function coaching strategies and, if desired, carefully monitored medication options.`,
+Managing bipolar disorder requires attentive follow-up, clear communication, and respect for your daily life. We work alongside you to support steadier mood rhythms and protect sleep and routine.`,
     signs: [
-      "Chronic difficulty starting, prioritizing, or finishing tasks",
-      "Time blindness, forgetfulness, or feeling mentally scattered",
-      "Emotional overwhelm or frustration from constant masking",
-      "Cycling between hyperfocus and exhaustion",
+      "Distinct periods of unusually high energy, racing thoughts, or decreased need for sleep",
+      "Alternating episodes of deep low mood, fatigue, or withdrawal",
+      "Shifts in mood or activity that disrupt work or relationships",
     ],
     whenToSeekHelp:
-      "If focus and organization challenges are impacting your career, studies, or relationships, a comprehensive evaluation can bring helpful clarity.",
+      "An accurate, unhurried evaluation can help clarify mood patterns and establish a safe, sustainable treatment plan.",
     relatedServiceIds: [] as string[],
     sortOrder: 3,
     isPublished: true,
-    seoTitle: "Adult ADHD Care | Chinova Psychiatry & Wellness",
+    seoTitle: "Bipolar Disorder Care | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Thorough evaluation and tailored support for adult ADHD and executive functioning.",
+      "Compassionate psychiatric evaluation and medication management for bipolar disorder.",
   },
   {
-    slug: "sleep-and-burnout",
-    title: "Sleep & Burnout Recovery",
+    slug: "trauma-and-ptsd",
+    title: "Trauma and PTSD",
     shortDescription:
-      "Restoring deep rest and emotional capacity after prolonged stress, caregiving, or professional exhaustion.",
-    body: `## Restoring Your Foundation
+      "Trauma-informed psychiatric care and counseling paced to your sense of safety and readiness.",
+    body: `## Healing at a Respectful Pace
 
-Chronic stress and poor sleep reinforce one another. We help untangle the cycle with calm, practical clinical and lifestyle support—especially for caregivers, healthcare workers, founders, and high-responsibility professionals.`,
+Past trauma can leave the nervous system on high alert long after an event has passed. Our coordinated care pairs trauma-informed counseling with thoughtful clinical support.`,
     signs: [
-      "Trouble falling asleep, staying asleep, or waking unrefreshed",
-      "Emotional exhaustion, cynicism, or feeling depleted",
-      "Brain fog and heightened sensitivity to everyday stressors",
-      "Difficulty disconnecting from work or responsibilities",
+      "Intrusive memories, flashbacks, or distressing dreams",
+      "Feeling constantly on guard, startled, or emotionally numb",
+      "Avoiding reminders, places, or conversations tied to past events",
     ],
     whenToSeekHelp:
-      "When rest no longer feels restorative for weeks at a time, speaking with a clinician can help you rebuild sustainable balance.",
+      "Your story matters. Reach out when you are ready for supportive, confidential care.",
     relatedServiceIds: [] as string[],
     sortOrder: 4,
     isPublished: true,
-    seoTitle: "Sleep & Burnout Recovery | Chinova Psychiatry & Wellness",
+    seoTitle: "Trauma & PTSD Care | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Supportive care for insomnia, circadian disruption, and chronic burnout.",
+      "Trauma-informed psychiatric care and therapy in Short Hills, NJ and via telehealth.",
   },
   {
-    slug: "trauma-and-life-transitions",
-    title: "Trauma & Life Transitions",
+    slug: "ocd",
+    title: "OCD",
     shortDescription:
-      "Trauma-informed, pacing-first care for processing difficult experiences, grief, relocation, or major life shifts.",
-    body: `## Healing at Your Own Pace
+      "Non-judgmental clinical care and therapy for intrusive thoughts and repetitive compulsive patterns.",
+    body: `## Relief from Exhausting Cycles
 
-Unresolved trauma and sudden life changes can leave the nervous system feeling stuck in survival mode. Our trauma-informed approach prioritizes safety, consent, and emotional steadiness before delving into painful memories.`,
+Obsessive-compulsive disorder can take up hours of your day through distressing, unwanted thoughts and exhausting rituals. We offer respectful, evidence-grounded care free of judgment.`,
     signs: [
-      "Feeling easily startled, guarded, or emotionally detached",
-      "Intrusive memories, nightmares, or avoiding certain reminders",
-      "Deep grief or disorientation after loss, career change, or relocation",
-      "Feeling disconnected from yourself or loved ones",
+      "Unwanted, repetitive thoughts or images that trigger intense distress",
+      "Compulsive checking, counting, cleaning, or mental reassurance",
+      "Avoidance of triggers to prevent anxiety",
     ],
     whenToSeekHelp:
-      "You do not have to carry heavy experiences alone. If past events or recent changes continue to disrupt your sense of safety or daily rhythm, we are here to help.",
+      "When intrusive thoughts or rituals begin crowding out your peace of mind or daily routine, specialized support can help.",
     relatedServiceIds: [] as string[],
     sortOrder: 5,
     isPublished: true,
-    seoTitle: "Trauma & Life Transitions | Chinova Psychiatry & Wellness",
+    seoTitle: "OCD Care | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Trauma-informed psychiatric and therapeutic care paced to your sense of safety.",
+      "Confidential psychiatric and therapeutic support for OCD in Short Hills, NJ.",
   },
   {
-    slug: "womens-and-perinatal-mental-health",
-    title: "Women's & Perinatal Mental Health",
+    slug: "sleep-problems",
+    title: "Sleep Problems",
     shortDescription:
-      "Attentive support through pregnancy, postpartum adjustment, PMDD, and perimenopause mood shifts.",
-    body: `## Care Across Every Chapter
+      "Addressing insomnia, disrupted sleep cycles, and nighttime restlessness alongside overall mental wellness.",
+    body: `## Restoring Restorative Sleep
 
-Hormonal transitions—including pregnancy, postpartum recovery, premenstrual dysphoric disorder (PMDD), and perimenopause—can profoundly affect mood, sleep, and anxiety. We offer nuanced, stigma-free care tailored to your reproductive and life stage.`,
+Sleep difficulties and mental health closely influence each other. We evaluate underlying contributors—including stress, mood, anxiety, and daily rhythms—to help you reclaim restful nights.`,
     signs: [
-      "Persistent overwhelm, tearfulness, or intrusive worries during pregnancy or postpartum",
-      "Predictable mood or irritability shifts tied to your menstrual cycle",
-      "New-onset anxiety, brain fog, or sleep disruption during perimenopause",
-      "Guilt or hesitation around asking for support while caring for others",
+      "Difficulty falling asleep or waking frequently during the night",
+      "Waking early and feeling unable to return to sleep",
+      "Daytime fatigue, irritability, or brain fog",
     ],
     whenToSeekHelp:
-      "If emotional shifts around pregnancy, postpartum, or hormonal transitions feel heavier than expected, early support makes a meaningful difference for both you and your family.",
+      "If sleep disruption persists for weeks or affects your mood and focus, a clinical evaluation can identify safe, effective next steps.",
     relatedServiceIds: [] as string[],
     sortOrder: 6,
     isPublished: true,
-    seoTitle: "Women's & Perinatal Mental Health | Chinova Psychiatry & Wellness",
+    seoTitle: "Sleep Problems | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Specialized, compassionate care for perinatal, postpartum, PMDD, and perimenopausal mental health.",
+      "Thoughtful evaluation and care for insomnia and sleep problems at Chinova.",
   },
   {
-    slug: "ocd-and-intrusive-thoughts",
-    title: "OCD & Intrusive Thoughts",
+    slug: "postpartum-mood-disorders",
+    title: "Postpartum Mood Disorders",
     shortDescription:
-      "Non-judgmental, evidence-based care for unwanted intrusive thoughts, compulsive checking, or mental rituals.",
-    body: `## Quietening the Cycle of Doubt
+      "Warm, stigma-free psychiatric and therapeutic support for new parents navigating postpartum mood or anxiety.",
+    body: `## Supporting Parents in a Vulnerable Season
 
-Obsessive-compulsive patterns often involve distressing, unwanted thoughts followed by exhausting mental or physical rituals to seek certainty. At Chinova, we understand how isolating this can feel—and we treat it with warmth and specialized care.`,
+Postpartum depression, anxiety, and mood shifts are common and treatable—never a sign of weakness. We provide compassionate, flexible in-person and telehealth care designed around new-parent schedules.`,
     signs: [
-      "Unwanted, repetitive thoughts or images that cause sharp distress",
-      "Feeling compelled to check, count, wash, or seek reassurance repeatedly",
-      "Spending significant time each day managing mental doubt",
-      "Avoiding places, objects, or responsibilities to prevent anxiety",
+      "Persistent sadness, tearfulness, or feeling disconnected after birth",
+      "Overwhelming worry or intrusive fears about your baby's safety",
+      "Exhaustion beyond normal sleep deprivation, irritability, or guilt",
     ],
     whenToSeekHelp:
-      "When repetitive thoughts or rituals begin stealing hours of your day or peace of mind, targeted therapy (such as ERP-informed care) and clinical support can help.",
+      "Please reach out early if postpartum emotions feel heavy or unmanageable. Call (908) 280-1337 or request a telehealth visit.",
     relatedServiceIds: [] as string[],
     sortOrder: 7,
     isPublished: true,
-    seoTitle: "OCD & Intrusive Thoughts | Chinova Psychiatry & Wellness",
+    seoTitle: "Postpartum Mood Disorders | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Respectful, evidence-based psychiatric and therapeutic support for OCD and intrusive thoughts.",
+      "Compassionate psychiatric and counseling care for postpartum mood disorders in NJ.",
   },
   {
-    slug: "bipolar-and-mood-stability",
-    title: "Mood Stability & Bipolar Spectrum",
+    slug: "schizophrenia-and-psychotic-disorders",
+    title: "Schizophrenia and Psychotic Disorders",
     shortDescription:
-      "Thoughtful long-term partnership for navigating high-energy periods, depressive lows, and steady daily rhythm.",
-    body: `## Steady Partnership for Long-Term Balance
+      "Respectful, steady psychiatric management and coordinated family-inclusive support.",
+    body: `## Grounded, Consistent Clinical Partnership
 
-Navigating mood spectrum conditions requires careful diagnostic precision, respect for your lived experience, and consistent follow-up. We work collaboratively to protect sleep, recognize early shifts, and support sustainable stability.`,
+We provide attentive psychiatric evaluation, careful medication management, and coordinated counseling to support stability, dignity, and daily functioning.`,
     signs: [
-      "Distinct periods of unusually high energy, reduced need for sleep, or racing ideas",
-      "Alternating stretches of deep exhaustion, low mood, or withdrawal",
-      "Mood shifts that feel out of proportion to current circumstances",
-      "Past treatments for depression that felt unhelpful or destabilizing",
+      "Changes in perception, hearing or seeing things others do not",
+      "Unusual or fixed beliefs, disorganized thinking, or social withdrawal",
+      "Difficulty maintaining daily routines, sleep, or self-care",
     ],
     whenToSeekHelp:
-      "A careful, unhurried diagnostic consultation can clarify what you have been experiencing and establish a steadier, safer path forward.",
+      "Early, consistent psychiatric care makes a meaningful difference. Referring providers may also fax referrals to (908) 280-2064.",
     relatedServiceIds: [] as string[],
     sortOrder: 8,
     isPublished: true,
-    seoTitle: "Mood Stability & Bipolar Care | Chinova Psychiatry & Wellness",
+    seoTitle: "Schizophrenia & Psychotic Disorders | Chinova Psychiatry & Wellness",
     seoDescription:
-      "Collaborative, long-term psychiatric care for bipolar spectrum and mood stability.",
+      "Steady, respectful psychiatric care for schizophrenia and psychotic disorders.",
+  },
+  {
+    slug: "stress-grief-and-life-transitions",
+    title: "Stress, Grief and Life Transitions",
+    shortDescription:
+      "Supportive counseling and clinical care through bereavement, caregiving, career shifts, and family stress.",
+    body: `## Space to Process Change & Loss
+
+Major life transitions, grief, and prolonged caregiving or work stress can leave you feeling untethered. Our clinicians help you process change and rebuild steadiness.`,
+    signs: [
+      "Prolonged grief, heaviness, or feeling stuck after a loss or major change",
+      "Chronic stress affecting sleep, patience, or physical well-being",
+      "Feeling overwhelmed by family, work, or caregiving responsibilities",
+    ],
+    whenToSeekHelp:
+      "You don't have to navigate heavy transitions alone. Schedule an in-person or telehealth conversation when you're ready.",
+    relatedServiceIds: [] as string[],
+    sortOrder: 9,
+    isPublished: true,
+    seoTitle: "Stress, Grief & Life Transitions | Chinova Psychiatry & Wellness",
+    seoDescription:
+      "Compassionate therapy and psychiatric support for stress, grief, and life transitions.",
+  },
+  {
+    slug: "substance-use-disorders",
+    title: "Substance Use Disorders",
+    shortDescription:
+      "Non-judgmental, confidential outpatient evaluation and coordinated dual-diagnosis support.",
+    body: `## Compassionate, Confidential Outpatient Care
+
+Substance use often co-occurs with anxiety, depression, trauma, or stress. We offer respectful, non-stigmatizing outpatient support focused on whole-person recovery.`,
+    signs: [
+      "Using alcohol or substances to cope with stress, sleep, or difficult emotions",
+      "Difficulty cutting back despite wanting to",
+      "Substance use affecting relationships, work, or health",
+    ],
+    whenToSeekHelp:
+      "Confidential help is available. Call (908) 280-1337 to discuss outpatient care options.",
+    relatedServiceIds: [] as string[],
+    sortOrder: 10,
+    isPublished: true,
+    seoTitle: "Substance Use Disorders | Chinova Psychiatry & Wellness",
+    seoDescription:
+      "Confidential, non-judgmental outpatient care for substance use disorders in Short Hills, NJ.",
   },
 ];
 
 export const placeholderTeamMembers = [
   {
-    slug: "dr-amara-okafor",
-    name: "Dr. Amara Okafor, MD",
-    title: "Medical Director & Consultant Psychiatrist",
-    bio: "Dr. Okafor brings over 12 years of experience in adult outpatient psychiatry, mood and anxiety disorders, and integrative lifestyle medicine. Known for her calm, unhurried consultations, she partners with patients to build clear, sustainable care plans.",
+    slug: "ifeoma-nwafor",
+    name: "Ifeoma Nwafor",
+    title: "APRN · PMHNP-BC · LSW",
+    bio: "Board-certified psychiatric mental health nurse practitioner and licensed social worker with more than 20 years in social work. Ifeoma combines careful medication management with an understanding of family, work and life stress.",
     specialties: [
-      "Comprehensive Evaluations",
-      "Anxiety & Mood Disorders",
-      "Integrative Psychiatry",
+      "Psychiatric Evaluation",
       "Medication Management",
+      "Coordinated Care",
+      "Telehealth Across NJ",
     ],
     photoUrl: null,
     sortOrder: 1,
     isPublished: true,
   },
   {
-    slug: "dr-elena-rostova",
-    name: "Dr. Elena Rostova, PsyD",
-    title: "Lead Clinical Psychologist",
-    bio: "Dr. Rostova specializes in evidence-based psychotherapy for burnout, trauma recovery, and sleep architecture restoration. Her work blends CBT, ACT, and nervous-system-informed practices in a warm, non-judgmental space.",
+    slug: "licensed-clinical-social-worker",
+    name: "Licensed Clinical Social Worker (LCSW)",
+    title: "Individual Therapy & Coordinated Counseling",
+    bio: "Our licensed therapist provides counseling alongside psychiatric care, supporting a coordinated approach to mental wellness.",
     specialties: [
-      "Individual Psychotherapy",
-      "CBT-I & Sleep Recovery",
-      "Trauma-Informed Care",
-      "Burnout & Transitions",
+      "Therapy & Counseling",
+      "Coping Skills",
+      "Emotional Wellness",
+      "Coordinated Care",
     ],
     photoUrl: null,
     sortOrder: 2,
-    isPublished: true,
-  },
-  {
-    slug: "marcus-vance-pmhnp",
-    name: "Marcus Vance, MSN, PMHNP-BC",
-    title: "Psychiatric Mental Health Nurse Practitioner",
-    bio: "Marcus focuses on adult ADHD evaluations, young adult mental health, and thoughtful medication follow-up. Patients appreciate his practical, collaborative style and clear explanations free of clinical jargon.",
-    specialties: [
-      "Adult ADHD & Focus",
-      "Young Adult Care",
-      "Medication Follow-Up",
-      "Telepsychiatry",
-    ],
-    photoUrl: null,
-    sortOrder: 3,
-    isPublished: true,
-  },
-  {
-    slug: "nadia-chen-lmft",
-    name: "Nadia Chen, LMFT",
-    title: "Integrative Therapist & Family Specialist",
-    bio: "Nadia supports adolescents, women navigating perinatal and hormonal transitions, and families seeking healthier communication. She brings gentle curiosity and cultural sensitivity to every session.",
-    specialties: [
-      "Adolescent & Family Care",
-      "Perinatal Mental Health",
-      "Mindfulness-Informed Therapy",
-      "Grief & Transitions",
-    ],
-    photoUrl: null,
-    sortOrder: 4,
     isPublished: true,
   },
 ];
 
 export const placeholderFaqs = [
   {
-    category: "Appointments & Care",
-    question: "What happens during my first appointment?",
+    category: "Appointments & Getting Started",
+    question: "How quickly can I get an appointment?",
     answer:
-      "Your initial consultation is an unhurried 60–90 minute conversation focused on understanding your history, current concerns, sleep, physical health, and personal goals. Together, we outline clear next steps in plain, transparent language—never a rushed checklist.",
+      "We are accepting new patients! Call us at (908) 280-1337 or request an appointment online, and ask about availability within 7 days—in person at our Short Hills, NJ office or via telehealth.",
     sortOrder: 1,
     isPublished: true,
   },
   {
-    category: "Appointments & Care",
-    question: "Do I need a physician referral to book an appointment?",
+    category: "Appointments & Getting Started",
+    question: "What are the three steps to get started?",
     answer:
-      "No referral is required. You can request an initial consultation directly through our online booking form, by phone, or via WhatsApp. With your consent, we are also happy to coordinate with your primary care doctor or existing therapist.",
+      "1) Call to schedule at (908) 280-1337 (or submit a request online). 2) Meet your provider within 7 days, in person or online. 3) Create your care plan together so your treatment fits your life.",
     sortOrder: 2,
     isPublished: true,
   },
   {
-    category: "Appointments & Care",
-    question: "What happens after I submit an appointment request online?",
+    category: "Appointments & Getting Started",
+    question: "Where is your office located, and do you offer telehealth?",
     answer:
-      "Our intake coordinator reviews your request within one business day and reaches out via your preferred contact method (phone, WhatsApp, or email) to confirm an exact time slot and share brief, confidential intake forms.",
+      "Our office is located at 51 JFK Parkway, First Floor West, Short Hills, NJ 07078. We also provide secure video telehealth visits across New Jersey.",
     sortOrder: 3,
     isPublished: true,
   },
   {
-    category: "Telepsychiatry & Online Visits",
-    question: "Do you offer both in-person and online visits?",
+    category: "Insurance & Payment",
+    question: "Which insurance plans do you accept?",
     answer:
-      "Yes. You can choose calm, private in-person visits at our clinic suites or secure, encrypted video telepsychiatry sessions from home—or alternate between both as your schedule requires.",
+      "We accept Medicare, NJ Medicaid, UnitedHealthcare / Optum, Oxford, AARP (UHC), Cigna, Oscar, UMR, Blue Cross Blue Shield, and Horizon. Please contact us at (908) 280-1337 to verify your specific plan before scheduling.",
     sortOrder: 4,
     isPublished: true,
   },
   {
-    category: "Telepsychiatry & Online Visits",
-    question: "Are online consultations as thorough as in-person visits?",
+    category: "Insurance & Payment",
+    question: "Do you offer self-pay options?",
     answer:
-      "Yes. Online consultations follow the exact same 60–90 minute evaluation structure and clinical standards as in-person visits, conducted over a private, encrypted video link.",
+      "Yes, self-pay options are available. Contact our office at (908) 280-1337 to review benefits, coverage, and self-pay details.",
     sortOrder: 5,
     isPublished: true,
   },
   {
-    category: "Fees & Insurance",
-    question: "How do fees, superbills, and insurance work?",
+    category: "Coordinated Care & Referrals",
+    question: "How do psychiatric care and therapy work together at Chinova?",
     answer:
-      "Chinova operates as a private, out-of-network practice so your care is guided by clinical need rather than insurance time limits. We provide transparent fee schedules upfront and issue detailed superbills you can submit to your insurer for potential out-of-network reimbursement.",
+      "Chinova offers psychiatric care and therapy under one roof. Our board-certified PMHNP and licensed clinical social worker (LCSW) coordinate around your needs so medication management and counseling work together.",
     sortOrder: 6,
     isPublished: true,
   },
   {
-    category: "Fees & Insurance",
-    question: "What is your cancellation or rescheduling policy?",
+    category: "Coordinated Care & Referrals",
+    question: "How can referring providers send a referral?",
     answer:
-      "We kindly ask for at least 48 hours notice if you need to reschedule or cancel an appointment so we can offer that unhurried time to another patient.",
+      "Referring providers can fax referrals to (908) 280-2064 or call our main line at (908) 280-1337 for coordination.",
     sortOrder: 7,
     isPublished: true,
   },
   {
-    category: "Privacy & Confidentiality",
+    category: "Privacy & Urgent Support",
     question: "How is my privacy protected?",
     answer:
-      "Confidentiality is foundational to our practice. Our online inquiry forms collect only essential contact details, we never share or sell patient data, and clinical records are maintained in strict accordance with applicable medical privacy standards.",
+      "Confidentiality is foundational to our practice. Online inquiry forms collect only essential contact details, and clinical care is delivered in strict accordance with medical privacy standards.",
     sortOrder: 8,
     isPublished: true,
   },
   {
-    category: "Privacy & Confidentiality",
-    question: "Will you contact my family or employer without my permission?",
+    category: "Privacy & Urgent Support",
+    question: "What should I do if I need immediate or emergency help?",
     answer:
-      "Never. Information is only shared with third parties when you provide explicit written consent—or in the rare legal circumstance where there is an immediate threat to safety.",
+      "Need immediate help? Call or text 988 for crisis support. In an emergency, call 911. Chinova is an outpatient private practice and does not provide 24/7 emergency services.",
     sortOrder: 9,
-    isPublished: true,
-  },
-  {
-    category: "Urgent Support",
-    question: "Is Chinova an emergency or crisis clinic?",
-    answer:
-      "No. Chinova is an outpatient private practice and does not provide 24/7 emergency care. If you are in immediate danger or experiencing an acute crisis, please call 911 (or your local emergency number) or dial/text 988 for the 24/7 Suicide & Crisis Lifeline.",
-    sortOrder: 10,
     isPublished: true,
   },
 ];
@@ -489,110 +446,78 @@ export const placeholderFaqs = [
 export const placeholderArticleDrafts = [
   {
     slug: "understanding-sleep-architecture-and-mood",
-    title: "The Role of Sleep Architecture in Emotional Resilience",
+    title: "The Role of Sleep in Emotional Balance & Recovery",
     excerpt:
-      "Exploring how deep sleep and REM cycles support emotional regulation, focus, and daily steadiness—and gentle ways to protect them.",
+      "Exploring how restorative sleep supports mood, focus, and daily steadiness—and when to seek clinical guidance.",
     body: `Restorative sleep is one of the quietest yet most powerful pillars of mental health. When sleep becomes fragmented, emotional resilience often narrows—making everyday stressors feel much heavier than usual.
 
-### Why Sleep Stages Matter
-During a healthy night, your brain cycles between **slow-wave (deep) sleep**, which restores physical energy and clears metabolic waste, and **REM sleep**, which helps process emotional memories and regulate next-day mood.
+### Why Sleep & Mood Are Connected
+During a healthy night, your brain cycles through deep restorative stages and REM sleep, helping process emotional memories and regulate next-day mood and focus.
 
-### Gentle Foundations for Better Sleep
-- **Anchor your wake time:** Consistent morning wake times stabilize circadian rhythms more reliably than forcing an early bedtime.
-- **Create a 30-minute wind-down:** Dim overhead lights, step away from work email, and signal safety to your nervous system.
-- **Seek tailored support when needed:** Persistent insomnia responds very well to structured, non-medication care such as CBT-I.`,
+### Gentle Foundations
+- **Consistent wake times:** Regular morning wake times help stabilize your natural circadian rhythm.
+- **Evening wind-down:** Step away from screens and bright light 30 minutes before bed.
+- **Clinical support:** If sleep problems persist, Chinova offers comprehensive evaluation and coordinated care in Short Hills, NJ and via telehealth.`,
     category: "Integrative Wellness",
     coverImageUrl: null,
     publishedAt: new Date("2026-10-12T10:00:00Z"),
     isPublished: true,
-    seoTitle: "Sleep Architecture & Emotional Resilience | Chinova Journal",
+    seoTitle: "Sleep & Emotional Balance | Chinova Journal",
     seoDescription:
-      "How deep sleep and REM cycles support emotional regulation, focus, and daily steadiness.",
+      "How restorative sleep supports emotional regulation, focus, and daily steadiness.",
   },
   {
     slug: "preparing-for-your-first-psychiatric-consultation",
-    title: "A Calm Guide to Your First Psychiatric Consultation",
+    title: "What to Expect at Your First Psychiatric Evaluation",
     excerpt:
-      "Demystifying the initial intake: what we talk about, how confidentiality works, and what comes next at Chinova.",
-    body: `Stepping into a first psychiatric appointment can feel vulnerable—especially if you have never spoken with a specialist before, or if past appointments felt rushed. Knowing what to expect helps make the experience calmer and more grounded.
+      "Three simple steps to get started at Chinova—from calling to schedule to creating a personalized care plan.",
+    body: `Stepping into a first psychiatric appointment can feel vulnerable—especially if past visits felt rushed. At Chinova, our goal is simple: care that sees the whole you.
 
-### Before You Arrive
-- **You do not need to have everything figured out.** You do not need a neat summary or clinical vocabulary—plain words about how you have been feeling are more than enough.
-- **Bring your questions.** Whether you are curious about therapy, hesitant about medication, or simply want clarity on what you are experiencing, every question is welcome.
-
-### What Happens During the Visit
-We spend 60 to 90 minutes listening to your story, health background, sleep, daily stressors, and personal goals. Together, we shape a thoughtful next step at a pace that feels respectful to you.`,
+### Three Simple Steps to Begin
+1. **Call to schedule:** Reach us at (908) 280-1337 or request an appointment online.
+2. **Meet your provider:** Ask about availability within 7 days, in person at our Short Hills office or online across New Jersey.
+3. **Create your care plan:** Work with your provider to find a treatment plan that fits your life.`,
     category: "Practice Insights",
     coverImageUrl: null,
     publishedAt: new Date("2026-10-20T10:00:00Z"),
     isPublished: true,
-    seoTitle: "Your First Psychiatric Consultation | Chinova Journal",
+    seoTitle: "Your First Psychiatric Evaluation | Chinova Journal",
     seoDescription:
-      "What to expect during your first unhurried psychiatric consultation at Chinova.",
+      "What to expect during your first psychiatric evaluation at Chinova Psychiatry & Wellness.",
   },
   {
-    slug: "gentle-boundaries-during-burnout-recovery",
-    title: "Gentle Boundaries When Recovering from Burnout",
+    slug: "coordinated-psychiatric-and-therapy-care",
+    title: "Why Psychiatric Care & Therapy Work Better Under One Roof",
     excerpt:
-      "Practical, non-perfectionist ways to protect your energy and rebuild nervous system capacity after prolonged exhaustion.",
-    body: `Recovery from burnout rarely happens through willpower or a single weekend off. It often begins with small, compassionate shifts in how we pace our days and protect our attention.
+      "How coordinated medication management and counseling support whole-person mental wellness.",
+    body: `Too often, patients are left to coordinate between separate clinics for medication and therapy. At Chinova, psychiatric care and therapy live under one roof.
 
-### Signs Your Nervous System Needs Margin
-Burnout often looks like emotional flatness, brain fog, irritability over small tasks, and feeling exhausted even after sleeping.
-
-### Starting Small
-- **Audit energy leaks:** Notice where obligations quietly exceed your current bandwidth.
-- **Separate rest from earning:** Treat downtime as a clinical necessity for recovery, not a reward you only receive once every list is empty.
-- **Ask for steady support:** Working with a clinician or therapist can help untangle perfectionism, workplace stress, and sleep disruption together.`,
-    category: "Mind & Balance",
+### Coordinated Care Around Your Needs
+When your psychiatric provider and licensed therapist collaborate, adjustments to medication and insights from counseling reinforce each other—helping you feel understood as a whole person rather than a set of disconnected appointments.`,
+    category: "Care Guidance",
     coverImageUrl: null,
     publishedAt: new Date("2026-10-28T10:00:00Z"),
     isPublished: true,
-    seoTitle: "Burnout Recovery & Gentle Boundaries | Chinova Journal",
+    seoTitle: "Coordinated Care Under One Roof | Chinova Journal",
     seoDescription:
-      "Practical, compassionate ways to protect your energy and recover from chronic burnout.",
+      "How integrated psychiatric care and therapy support whole-person mental wellness.",
   },
   {
-    slug: "recognizing-adult-adhd-beyond-stereotypes",
-    title: "Recognizing Adult ADHD Beyond Common Stereotypes",
+    slug: "navigating-stress-grief-and-life-transitions",
+    title: "Carrying Heavy Seasons: Support for Stress, Grief & Transitions",
     excerpt:
-      "Why attention differences in adults often look like chronic overwhelm, masking, and mental fatigue rather than hyperactivity.",
-    body: `Many thoughtful, capable adults spend years wondering why everyday organization feels twice as exhausting for them as it seems for others.
+      "You don't have to carry it alone—how compassionate outpatient care helps during times of loss or change.",
+    body: `Whether you are navigating family stress, workplace burnout, caregiving, or bereavement, prolonged pressure can quietly wear down your emotional reserves.
 
-### How Adult ADHD Often Shows Up
-Instead of visible restlessness, adult attention differences frequently appear as:
-- Internal restlessness or a mind that rarely shifts out of high gear
-- Paralysis when facing multi-step tasks without clear structure
-- Deep exhaustion from constantly compensating or "masking" at work
-
-### Why Thorough Evaluation Matters
-Anxiety, sleep deprivation, and burnout can mimic attention challenges. A careful, unhurried evaluation helps distinguish what is truly going on so support actually fits.`,
-    category: "Care Guidance",
+### Reaching Out Early
+Speaking with a clinician doesn't require being in crisis. An unhurried conversation can help you sort through what you're carrying and build practical support that fits your real life.`,
+    category: "Mind & Balance",
     coverImageUrl: null,
     publishedAt: new Date("2026-11-04T10:00:00Z"),
     isPublished: true,
-    seoTitle: "Recognizing Adult ADHD | Chinova Journal",
+    seoTitle: "Support for Stress, Grief & Transitions | Chinova Journal",
     seoDescription:
-      "Understanding how adult ADHD presents beyond stereotypes and why careful evaluation matters.",
-  },
-  {
-    slug: "nervous-system-reset-between-busy-days",
-    title: "Five Quiet Minutes: Simple Ways to Steady Your Nervous System",
-    excerpt:
-      "Evidence-informed micro-practices to help your body shift out of chronic high alert during demanding workdays.",
-    body: `You do not need an hour-long meditation routine to support your nervous system. Brief, consistent signals of safety throughout the day can meaningfully lower baseline tension.
-
-### Three Simple Practices
-1. **Extended exhale breathing:** Inhale gently for 4 seconds, and exhale slowly for 6 to 8 seconds for four cycles to activate your parasympathetic response.
-2. **Visual horizon shift:** Step away from screens and look toward a distant point or natural greenery for 60 seconds.
-3. **Transition rituals:** Close your workday with a short walk, a glass of water, or changing clothes so your mind registers that the workday has ended.`,
-    category: "Integrative Wellness",
-    coverImageUrl: null,
-    publishedAt: new Date("2026-11-10T10:00:00Z"),
-    isPublished: true,
-    seoTitle: "Steady Your Nervous System | Chinova Journal",
-    seoDescription:
-      "Simple, evidence-informed micro-practices to calm your nervous system during busy days.",
+      "Compassionate outpatient support for stress, grief, and major life transitions.",
   },
 ];
 
@@ -602,26 +527,26 @@ export const placeholderSiteSettings = [
     value: {
       name: "Chinova Psychiatry & Wellness",
       tagline: "Healing Minds · Restoring Balance · Empowering Lives",
-      phone: "(415) 890-4122",
-      whatsapp: "+1 (415) 890-4123",
-      fax: "(415) 890-4125",
-      email: "care@chinovapsychiatry.example",
-      addressLine1: "450 Sutter St, Suite 1800",
-      addressLine2: "San Francisco, CA 94108",
+      phone: "(908) 280-1337",
+      whatsapp: "(908) 280-1337",
+      fax: "(908) 280-2064",
+      email: "care@chinovapsychiatry.example", // [PLACEHOLDER]
+      addressLine1: "51 JFK Parkway, First Floor West",
+      addressLine2: "Short Hills, NJ 07078",
     },
   },
   {
     key: "opening_hours",
     value: {
-      weekdays: "Mon – Fri: 8:30 AM – 6:00 PM",
-      weekend: "Weekend: By prior appointment",
+      weekdays: "Accepting new patients · Appointments within 7 days",
+      weekend: "In-person in Short Hills, NJ & telehealth across NJ",
     },
   },
   {
     key: "socials",
     value: {
-      linkedin: "https://linkedin.com",
-      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com", // [PLACEHOLDER]
+      instagram: "https://instagram.com", // [PLACEHOLDER]
     },
   },
   {
@@ -630,7 +555,7 @@ export const placeholderSiteSettings = [
       lifeline: "988",
       emergency: "911",
       notice:
-        "If you are in immediate danger or experiencing an acute mental health crisis, please contact your local emergency services (911 in the US) or dial/text 988 for the 24/7 Suicide & Crisis Lifeline immediately. Chinova is an outpatient private practice.",
+        "Need immediate help? Call or text 988 for crisis support. In an emergency, call 911. Chinova is an outpatient private practice.",
     },
   },
 ];

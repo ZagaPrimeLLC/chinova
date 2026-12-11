@@ -1,6 +1,6 @@
 import { config } from "dotenv";
 import bcrypt from "bcryptjs";
-import { eq, like } from "drizzle-orm";
+import { eq, notInArray } from "drizzle-orm";
 import {
   adminUsers,
   articles,
@@ -28,7 +28,9 @@ async function seed() {
 
   console.log("Seeding Chinova database...");
 
-  // 1. Services (upsert by slug)
+  // 1. Services (upsert by slug & remove stale placeholder slugs)
+  const serviceSlugs = placeholderServices.map((s) => s.slug);
+  await db.delete(services).where(notInArray(services.slug, serviceSlugs));
   for (const item of placeholderServices) {
     await db
       .insert(services)
@@ -47,9 +49,11 @@ async function seed() {
         },
       });
   }
-  console.log(`- Services upserted (${placeholderServices.length})`);
+  console.log(`- Services synced (${placeholderServices.length})`);
 
-  // 2. Conditions (upsert by slug)
+  // 2. Conditions (upsert by slug & remove stale placeholder slugs)
+  const conditionSlugs = placeholderConditions.map((c) => c.slug);
+  await db.delete(conditions).where(notInArray(conditions.slug, conditionSlugs));
   for (const item of placeholderConditions) {
     await db
       .insert(conditions)
@@ -69,9 +73,11 @@ async function seed() {
         },
       });
   }
-  console.log(`- Conditions upserted (${placeholderConditions.length})`);
+  console.log(`- Conditions synced (${placeholderConditions.length})`);
 
-  // 3. Team Members (upsert by slug)
+  // 3. Team Members (upsert by slug & remove fabricated placeholder clinicians)
+  const teamSlugs = placeholderTeamMembers.map((m) => m.slug);
+  await db.delete(teamMembers).where(notInArray(teamMembers.slug, teamSlugs));
   for (const member of placeholderTeamMembers) {
     await db
       .insert(teamMembers)
@@ -88,17 +94,12 @@ async function seed() {
         },
       });
   }
-  console.log(`- Team members upserted (${placeholderTeamMembers.length})`);
+  console.log(`- Team members synced (${placeholderTeamMembers.length})`);
 
-  // 4. FAQs (clean up old [PLACEHOLDER] rows, then insert missing)
-  await db.delete(faqs).where(like(faqs.question, "[PLACEHOLDER]%"));
-  const existingFaqs = await db.select({ question: faqs.question }).from(faqs);
-  const existingQuestions = new Set(existingFaqs.map((f) => f.question));
-  const newFaqs = placeholderFaqs.filter((f) => !existingQuestions.has(f.question));
-  if (newFaqs.length > 0) {
-    await db.insert(faqs).values(newFaqs);
-  }
-  console.log(`- FAQs synced (${newFaqs.length} added)`);
+  // 4. FAQs (replace with updated brochure FAQs)
+  await db.delete(faqs);
+  await db.insert(faqs).values(placeholderFaqs);
+  console.log(`- FAQs synced (${placeholderFaqs.length})`);
 
   // 5. Articles / Resources (upsert by slug)
   for (const article of placeholderArticleDrafts) {
@@ -121,14 +122,17 @@ async function seed() {
   }
   console.log(`- Articles upserted (${placeholderArticleDrafts.length})`);
 
-  // 6. Site Settings
+  // 6. Site Settings (upsert with updated Short Hills, NJ details)
   for (const setting of placeholderSiteSettings) {
     await db
       .insert(siteSettings)
       .values(setting)
-      .onConflictDoNothing({ target: siteSettings.key });
+      .onConflictDoUpdate({
+        target: siteSettings.key,
+        set: { value: setting.value },
+      });
   }
-  console.log(`- Site settings checked/seeded (${placeholderSiteSettings.length})`);
+  console.log(`- Site settings synced (${placeholderSiteSettings.length})`);
 
   // 7. Initial Admin User (from ADMIN_EMAIL and ADMIN_PASSWORD env vars)
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();

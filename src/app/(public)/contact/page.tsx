@@ -49,13 +49,16 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <div className="font-medium text-forest-deep">Direct Phone</div>
+                    <div className="font-medium text-forest-deep">Main Line</div>
                     <a
                       href={siteConfig.contact.phoneHref}
                       className="hover:text-forest-deep transition-colors"
                     >
                       {siteConfig.contact.phoneDisplay}
                     </a>
+                    <div className="text-[13px] text-ink-muted mt-1">
+                      Fax / Provider Referrals: {siteConfig.contact.faxDisplay}
+                    </div>
                   </div>
                 </div>
 
