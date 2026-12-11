@@ -29,49 +29,53 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-cream py-16 md:py-24">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7">
-              <SectionHeading
-                eyebrow="Our Practice"
-                title="A quiet sanctuary for thoughtful psychiatric care."
-                description="Chinova was founded on a simple conviction: mental healthcare should feel calm, unhurried, and deeply respectful of the person seeking support."
-                as="h1"
-                className="mb-6"
-              />
-              <p className="text-[16px] text-ink-muted leading-[1.75] mb-6">
-                Whether you are navigating persistent anxiety, mood shifts,
-                burnout, or a major life transition, we take the time to understand your
-                whole context—not just a checklist of symptoms.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Button href="/book-appointment" variant="primary" size="lg">
-                  Book an Appointment
-                </Button>
-                <Button href="/services" variant="secondary" size="lg">
-                  Explore Services
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden border border-gold/30 shadow-lg aspect-[4/3] bg-sage">
-                <Image
-                  src="/images/about-hero.jpg"
-                  alt="Warm therapy and psychiatric care conversation at Chinova Psychiatry & Wellness"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 460px"
-                  className="object-cover"
-                />
-              </div>
+      {/* Full-Bleed Photo Hero */}
+      <section className="relative w-full min-h-[420px] sm:min-h-[480px] flex items-center bg-forest-deep text-cream overflow-hidden py-20">
+        <Image
+          src="/images/about-hero.jpg"
+          alt="Warm therapy and psychiatric care conversation at Chinova Psychiatry & Wellness"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/50"
+        />
+        <Container size="wide" className="relative z-10">
+          <div className="max-w-3xl">
+            <p className="text-[12px] uppercase tracking-[0.2em] text-gold-soft font-semibold mb-3">
+              Our Practice
+            </p>
+            <h1 className="font-serif text-[36px] sm:text-[50px] text-cream font-normal leading-tight mb-5">
+              A quiet sanctuary for thoughtful psychiatric care.
+            </h1>
+            <p className="text-[16px] sm:text-[18px] text-cream/90 leading-[1.75] mb-8">
+              Chinova was founded on a simple conviction: mental healthcare should feel
+              calm, unhurried, and deeply respectful of the person seeking support.
+              Whether you are navigating persistent anxiety, mood shifts, burnout, or a
+              major life transition, we take the time to understand your whole context.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button href="/book-appointment" variant="cream" size="lg">
+                Book an Appointment
+              </Button>
+              <Button
+                href="/services"
+                variant="secondary"
+                size="lg"
+                className="border-cream/40 text-cream hover:bg-cream hover:text-forest-deep"
+              >
+                Explore Services
+              </Button>
             </div>
           </div>
         </Container>
       </section>
 
       <section className="bg-sage py-16 md:py-24 border-y border-sage-border">
-        <Container>
+        <Container size="wide">
           <SectionHeading
             eyebrow="Our Pillars"
             title="Compassionate · Personalized · Excellence"
@@ -204,7 +208,7 @@ export default function AboutPage() {
 
       {/* Visit Our Office — Google Map Location */}
       <section className="bg-cream py-16 md:py-24">
-        <Container>
+        <Container size="wide">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-5">
               <SectionHeading

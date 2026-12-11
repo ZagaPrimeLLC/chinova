@@ -2,7 +2,7 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
-  size?: "default" | "narrow";
+  size?: "default" | "narrow" | "wide";
 }
 
 export function Container({
@@ -15,7 +15,11 @@ export function Container({
     <div
       className={cn(
         "mx-auto w-full px-5 sm:px-8",
-        size === "narrow" ? "max-w-[900px]" : "max-w-[1200px]",
+        size === "narrow"
+          ? "max-w-[900px]"
+          : size === "wide"
+            ? "max-w-[1400px]"
+            : "max-w-[1200px]",
         className
       )}
       {...props}

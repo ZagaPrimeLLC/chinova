@@ -9,7 +9,6 @@ import {
   CardHeader,
   CardTitle,
   Container,
-  SectionHeading,
 } from "@/components/ui";
 import { ConditionsDirectory } from "@/components/conditions/ConditionsDirectory";
 
@@ -31,38 +30,44 @@ export default async function ConditionsPage() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="bg-sage/70 border-b border-sage-border py-14 md:py-20">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7">
-              <SectionHeading
-                eyebrow="Conditions We Help Treat"
-                title="Care that sees the whole you"
-                description="Educational overviews written in plain, respectful language. These pages are informational and are not a substitute for an individual clinical evaluation."
-                as="h1"
-                className="mb-8"
-              />
-              <div className="flex flex-wrap gap-4">
-                <Button href="/book-appointment" variant="primary" size="lg">
-                  Book an Appointment
-                </Button>
-                <Button href="/services" variant="secondary" size="lg">
-                  Explore Services
-                </Button>
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden border border-gold/30 shadow-lg aspect-[4/3] bg-cream">
-                <Image
-                  src="/images/conditions-hero.jpg"
-                  alt="Quiet sunlit botanical sanctuary at Chinova Psychiatry & Wellness"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 460px"
-                  className="object-cover"
-                />
-              </div>
+      {/* Full-Bleed Photo Hero */}
+      <section className="relative w-full min-h-[420px] sm:min-h-[480px] flex items-center bg-forest-deep text-cream overflow-hidden py-20">
+        <Image
+          src="/images/conditions-hero.jpg"
+          alt="Compassionate psychiatric care consultation at Chinova Psychiatry & Wellness"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/50"
+        />
+        <Container size="wide" className="relative z-10">
+          <div className="max-w-3xl">
+            <p className="text-[12px] uppercase tracking-[0.2em] text-gold-soft font-semibold mb-3">
+              Conditions We Help Treat
+            </p>
+            <h1 className="font-serif text-[36px] sm:text-[50px] text-cream font-normal leading-tight mb-5">
+              Care that sees the whole you
+            </h1>
+            <p className="text-[16px] sm:text-[18px] text-cream/90 leading-[1.75] mb-8">
+              Educational overviews written in plain, respectful language. These pages are
+              informational and are not a substitute for an individual clinical evaluation.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button href="/book-appointment" variant="cream" size="lg">
+                Book an Appointment
+              </Button>
+              <Button
+                href="/services"
+                variant="secondary"
+                size="lg"
+                className="border-cream/40 text-cream hover:bg-cream hover:text-forest-deep"
+              >
+                Explore Services
+              </Button>
             </div>
           </div>
         </Container>
@@ -70,7 +75,7 @@ export default async function ConditionsPage() {
 
       {/* Conditions Directory */}
       <section className="bg-cream py-16 md:py-24">
-        <Container>
+        <Container size="wide">
           {conditions.length === 0 ? (
             <Card hoverable={false} className="max-w-xl">
               <CardHeader>
