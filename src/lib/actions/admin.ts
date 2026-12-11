@@ -273,8 +273,8 @@ export async function saveArticleAction(input: unknown) {
 
   revalidateTag("articles", "max");
   revalidatePath("/");
-  revalidatePath("/resources");
-  revalidatePath(`/resources/${parsed.slug}`);
+  revalidatePath("/blog");
+  revalidatePath(`/blog/${parsed.slug}`);
   revalidatePath("/admin/content");
   return { ok: true };
 }
@@ -285,7 +285,7 @@ export async function deleteArticleAction(id: string) {
   await db.delete(articles).where(eq(articles.id, id));
   revalidateTag("articles", "max");
   revalidatePath("/");
-  revalidatePath("/resources");
+  revalidatePath("/blog");
   revalidatePath("/admin/content");
   return { ok: true };
 }

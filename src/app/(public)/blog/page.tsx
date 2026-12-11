@@ -7,19 +7,19 @@ import { ResourcesDirectory } from "@/components/resources/ResourcesDirectory";
 import { NewsletterSignup } from "@/components/shared/NewsletterSignup";
 
 export const metadata: Metadata = {
-  title: "Resources & Journal",
+  title: "Blog",
   description:
     "Plain-language essays and guides on mental wellness, sleep architecture, and navigating psychiatric care.",
-  alternates: { canonical: "/resources" },
+  alternates: { canonical: "/blog" },
   openGraph: {
-    title: `Resources & Journal | ${siteConfig.name}`,
+    title: `Blog | ${siteConfig.name}`,
     description:
       "Plain-language essays and guides on mental wellness, sleep architecture, and navigating psychiatric care.",
-    url: "/resources",
+    url: "/blog",
   },
 };
 
-export default async function ResourcesPage() {
+export default async function BlogPage() {
   const articles = await getCachedArticles();
 
   return (
@@ -27,7 +27,7 @@ export default async function ResourcesPage() {
       <section className="relative w-full min-h-[380px] sm:min-h-[440px] flex items-center bg-forest-deep text-cream overflow-hidden py-20">
         <Image
           src="/images/blog-depression-anxiety.jpg"
-          alt="Mental health resources and journal at Chinova Psychiatry & Wellness"
+          alt="The Chinova Psychiatry & Wellness blog"
           fill
           priority
           sizes="100vw"
@@ -40,7 +40,7 @@ export default async function ResourcesPage() {
         <Container size="wide" className="relative z-10">
           <div className="max-w-3xl">
             <p className="text-[12px] uppercase tracking-[0.2em] text-gold-soft font-semibold mb-3">
-              Resources &amp; Journal
+              Blog
             </p>
             <h1 className="font-serif text-[36px] sm:text-[50px] text-cream font-normal leading-tight mb-5">
               Mindful health essays &amp; guides

@@ -494,25 +494,34 @@ export default async function HomePage() {
             <h2 className="font-serif text-[34px] sm:text-[46px] text-cream font-normal leading-tight mb-6">
               Your story matters. Your mental wellness matters.
             </h2>
-            <p className="text-[16px] sm:text-[18px] text-cream/90 leading-relaxed mb-8">
-              Accepted plans include{" "}
-              <span className="font-medium text-gold-soft">
-                {siteConfig.acceptedInsurance.join(", ")}
-              </span>
-              . Please verify your specific plan before scheduling. Self-pay is
-              also available.
+            <p className="text-[16px] sm:text-[18px] text-cream/90 leading-relaxed mb-7">
+              We accept the plans below. Please verify your specific plan before
+              scheduling. Self-pay is also available.
             </p>
+            <ul
+              aria-label="Accepted insurance plans"
+              className="flex flex-wrap justify-center gap-2.5 mb-9"
+            >
+              {siteConfig.acceptedInsurance.map((plan) => (
+                <li
+                  key={plan}
+                  className="rounded-full border border-gold-soft/40 bg-cream/10 px-4 py-2 text-[14px] font-medium text-gold-soft"
+                >
+                  {plan}
+                </li>
+              ))}
+            </ul>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button href="/book-appointment" variant="cream" size="lg">
                 Verify Benefits &amp; Book
               </Button>
               <Button
-                href="/faq"
+                href="/insurance"
                 variant="secondary"
                 size="lg"
                 className="border-cream/40 text-cream hover:bg-cream hover:text-forest-deep"
               >
-                Read Insurance FAQs
+                Insurance Details
               </Button>
             </div>
           </div>
@@ -524,11 +533,11 @@ export default async function HomePage() {
         <Container size="wide">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <SectionHeading
-              eyebrow="Resources &amp; Journal"
+              eyebrow="From the Blog"
               title="Guides for your mental wellness"
               description="In-depth articles on recognizing symptoms, prevention, and evidence-based care."
             />
-            <Button href="/resources" variant="secondary" className="shrink-0">
+            <Button href="/blog" variant="secondary" className="shrink-0">
               View All Articles
             </Button>
           </div>
@@ -566,7 +575,7 @@ export default async function HomePage() {
                 </div>
                 <div className="px-7 py-4 border-t border-sage bg-sage-low/40">
                   <Link
-                    href={`/resources/${article.slug}`}
+                    href={`/blog/${article.slug}`}
                     className="inline-flex items-center gap-1.5 text-[14px] font-medium text-forest-deep hover:text-gold transition-colors"
                   >
                     <span>Read Full Article</span>

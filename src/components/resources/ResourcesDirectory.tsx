@@ -93,7 +93,7 @@ export function ResourcesDirectory({ articles }: { articles: Article[] }) {
               </div>
               <div className="px-6 py-4 border-t border-sage bg-sage-low/40">
                 <Link
-                  href={`/resources/${article.slug}`}
+                  href={`/blog/${article.slug}`}
                   className="inline-flex items-center gap-1.5 text-[14px] font-medium text-forest-deep hover:text-gold transition-colors"
                 >
                   <span>Read Full Article</span>

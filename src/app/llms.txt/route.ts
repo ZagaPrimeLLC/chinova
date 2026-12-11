@@ -61,15 +61,18 @@ export async function GET() {
     `## Frequently Asked Questions`,
     ...faqs.map((f) => `- **${f.question}** ${f.answer}`),
     ``,
-    `## Educational Resources`,
+    `## Blog Articles`,
     ...articles.map(
-      (a) => `- **${a.title}** (${a.category}): ${a.excerpt} [${base}/resources/${a.slug}]`
+      (a) => `- **${a.title}** (${a.category}): ${a.excerpt} [${base}/blog/${a.slug}]`
     ),
     ``,
     `## Key URLs`,
     `- Home: ${base}/`,
     `- Book Appointment: ${base}/book-appointment`,
     `- Contact: ${base}/contact`,
+    `- Insurance: ${base}/insurance`,
+    `- Blog: ${base}/blog`,
+    `- Events: ${base}/events`,
     `- Sitemap: ${base}/sitemap.xml`,
   ];
 

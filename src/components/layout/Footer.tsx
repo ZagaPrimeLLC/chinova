@@ -41,7 +41,7 @@ export async function Footer() {
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-[14px]">
-              {siteConfig.nav.map((item) => (
+              {[...siteConfig.nav, ...siteConfig.footerExtraLinks].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

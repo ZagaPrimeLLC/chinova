@@ -36,13 +36,13 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: `/resources/${article.slug}` },
+    alternates: { canonical: `/blog/${article.slug}` },
     openGraph: {
       title: `${title} | ${siteConfig.name}`,
       description,
       type: "article",
       publishedTime: article.publishedAt?.toISOString(),
-      url: `/resources/${article.slug}`,
+      url: `/blog/${article.slug}`,
       siteName: siteConfig.name,
       images: [
         {
@@ -73,7 +73,7 @@ async function ArticleDetailContent({
 
   const minutes = estimateReadingTime(article.body);
   const baseUrl = siteConfig.url.replace(/\/$/, "");
-  const articleUrl = `${baseUrl}/resources/${article.slug}`;
+  const articleUrl = `${baseUrl}/blog/${article.slug}`;
   const ogImage = article.coverImageUrl
     ? article.coverImageUrl.startsWith("http")
       ? article.coverImageUrl
@@ -161,11 +161,11 @@ export default function ArticleDetailPage({
     <article className="bg-cream py-14 md:py-20">
       <Container size="narrow">
         <Link
-          href="/resources"
+          href="/blog"
           className="inline-flex items-center gap-2 text-[14px] font-medium text-ink-muted hover:text-forest-deep mb-8 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to all resources</span>
+          <span>Back to the blog</span>
         </Link>
 
         <Suspense fallback={<Skeleton className="h-72 w-full" />}>
