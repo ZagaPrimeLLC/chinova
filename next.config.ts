@@ -14,8 +14,8 @@ const cspHeader = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components are off on this branch: runtime rendering with them
+  // hangs on Cloudflare Workers once a prerendered page expires.
   turbopack: {
     rules: {
       "*.css": {

@@ -8,6 +8,11 @@ import { getCachedServiceBySlug, getCachedServices } from "@/lib/db/cached";
 import { Button, Card, Container, Eyebrow, Skeleton } from "@/components/ui";
 import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
 
+export async function generateStaticParams() {
+  const items = await getCachedServices();
+  return items.map((item) => ({ slug: item.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

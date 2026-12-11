@@ -25,7 +25,8 @@ For local preview, create `.dev.vars` (not committed) with `NEXTJS_ENV=productio
 
 ## Notes
 
-- Cache Components need a real incremental cache. This project uses Workers KV (`NEXT_INC_CACHE_KV`). With no cache configured, every page returns 500.
-- The compressed Worker is about 2.5 MiB with minification on. The Workers Free limit is 3 MiB. The social preview image is a static PNG because generating it at runtime added about 0.6 MiB.
+- Cache Components (`cacheComponents`, `"use cache"`) are turned off on this branch. With them on, any page whose cached prerender had expired was rendered at request time, and that render hangs in the Workers runtime (Cloudflare error 1101). Public pages are now plain static pages, and detail pages are prerendered with `generateStaticParams`.
+- Workers KV (`NEXT_INC_CACHE_KV`) stores the prerendered pages.
+- The compressed Worker is about 2.4 MiB with minification on. The Workers Free limit is 3 MiB. The social preview image is a static PNG because generating it at runtime added about 0.6 MiB.
 - No tag cache is configured yet, so content edited in `/admin` appears when the cache entry expires, not instantly. Add a D1 tag cache to fix that.
 - Image uploads in `/admin/content` still use Vercel Blob and fall back to pasting a URL when `BLOB_READ_WRITE_TOKEN` is unset.
