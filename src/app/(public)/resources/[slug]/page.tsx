@@ -102,7 +102,7 @@ async function ArticleDetailContent({
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
-        url: `${baseUrl}/icon.png`,
+        url: `${baseUrl}/images/chinova-logo-square.png`,
       },
     },
   };

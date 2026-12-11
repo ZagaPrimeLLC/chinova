@@ -73,7 +73,7 @@ export default async function HomePage() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: baseUrl,
-    logo: `${baseUrl}/icon.png`,
+    logo: `${baseUrl}/images/chinova-logo-square.png`,
     image: `${baseUrl}/opengraph-image.png`,
     telephone: siteConfig.contact.phoneDisplay,
     faxNumber: siteConfig.contact.faxDisplay,
