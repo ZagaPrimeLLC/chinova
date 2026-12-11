@@ -5,8 +5,13 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, UserCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getCachedTeamMemberBySlug } from "@/lib/db/cached";
+import { getCachedTeamMemberBySlug, getCachedTeamMembers } from "@/lib/db/cached";
 import { Badge, Button, Card, Container, Eyebrow, Skeleton } from "@/components/ui";
+
+export async function generateStaticParams() {
+  const items = await getCachedTeamMembers();
+  return items.map((item) => ({ slug: item.slug }));
+}
 
 export async function generateMetadata({
   params,

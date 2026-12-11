@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chinova",
+  "main": ".open-next/worker.js",
+  "minify": true,
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "chinova"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  // Stores prerendered pages and "use cache" entries.
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "1a0f95442764426283256e9759a2b743"
+    }
+  ],
+  // Non secret runtime values. DATABASE_URL and AUTH_SECRET are set as
+  // secrets in the Cloudflare dashboard, never here.
+  "vars": {
+    "AUTH_TRUST_HOST": "true",
+    "NEXT_PUBLIC_SITE_URL": "https://chinovapsychiatry.com"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

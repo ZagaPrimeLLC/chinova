@@ -5,7 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getCachedArticleBySlug } from "@/lib/db/cached";
+import { getCachedArticleBySlug, getCachedArticles } from "@/lib/db/cached";
 import { Button, Container, Eyebrow, Skeleton } from "@/components/ui";
 import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -13,6 +13,11 @@ import { JsonLd } from "@/components/shared/JsonLd";
 function estimateReadingTime(body: string): number {
   const words = body.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 200));
+}
+
+export async function generateStaticParams() {
+  const items = await getCachedArticles();
+  return items.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
@@ -26,7 +31,7 @@ export async function generateMetadata({
 
   const title = article.seoTitle ?? article.title;
   const description = article.seoDescription ?? article.excerpt;
-  const imageUrl = article.coverImageUrl ?? "/opengraph-image";
+  const imageUrl = article.coverImageUrl ?? "/opengraph-image.png";
 
   return {
     title,
@@ -73,7 +78,7 @@ async function ArticleDetailContent({
     ? article.coverImageUrl.startsWith("http")
       ? article.coverImageUrl
       : `${baseUrl}${article.coverImageUrl}`
-    : `${baseUrl}/opengraph-image`;
+    : `${baseUrl}/opengraph-image.png`;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -97,7 +102,7 @@ async function ArticleDetailContent({
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
-        url: `${baseUrl}/icon.png`,
+        url: `${baseUrl}/images/chinova-logo-square.png`,
       },
     },
   };

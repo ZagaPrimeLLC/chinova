@@ -21,12 +21,22 @@ import {
   type Service,
   type TeamMember,
 } from "./index";
+import {
+  hasDatabase,
+  staticArticles,
+  staticConditions,
+  staticFaqs,
+  staticServices,
+  staticSiteSettings,
+  staticTeamMembers,
+} from "./static-content";
 
 /* ============================================================================
  * Public Queries
  * ========================================================================== */
 
 export async function getPublishedServices(): Promise<Service[]> {
+  if (!hasDatabase()) return staticServices();
   const db = getDb();
   return db
     .select()
@@ -36,6 +46,7 @@ export async function getPublishedServices(): Promise<Service[]> {
 }
 
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
+  if (!hasDatabase()) return staticServices().find((s) => s.slug === slug) ?? null;
   const db = getDb();
   const rows = await db
     .select()
@@ -46,6 +57,7 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
 }
 
 export async function getPublishedConditions(): Promise<Condition[]> {
+  if (!hasDatabase()) return staticConditions();
   const db = getDb();
   return db
     .select()
@@ -55,6 +67,7 @@ export async function getPublishedConditions(): Promise<Condition[]> {
 }
 
 export async function getConditionBySlug(slug: string): Promise<Condition | null> {
+  if (!hasDatabase()) return staticConditions().find((c) => c.slug === slug) ?? null;
   const db = getDb();
   const rows = await db
     .select()
@@ -65,6 +78,7 @@ export async function getConditionBySlug(slug: string): Promise<Condition | null
 }
 
 export async function getPublishedTeamMembers(): Promise<TeamMember[]> {
+  if (!hasDatabase()) return staticTeamMembers();
   const db = getDb();
   return db
     .select()
@@ -74,6 +88,7 @@ export async function getPublishedTeamMembers(): Promise<TeamMember[]> {
 }
 
 export async function getTeamMemberBySlug(slug: string): Promise<TeamMember | null> {
+  if (!hasDatabase()) return staticTeamMembers().find((m) => m.slug === slug) ?? null;
   const db = getDb();
   const rows = await db
     .select()
@@ -84,6 +99,7 @@ export async function getTeamMemberBySlug(slug: string): Promise<TeamMember | nu
 }
 
 export async function getPublishedArticles(category?: string): Promise<Article[]> {
+  if (!hasDatabase()) return staticArticles(category);
   const db = getDb();
   const whereClause = category
     ? and(eq(articles.isPublished, true), eq(articles.category, category))
@@ -97,6 +113,7 @@ export async function getPublishedArticles(category?: string): Promise<Article[]
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  if (!hasDatabase()) return staticArticles().find((a) => a.slug === slug) ?? null;
   const db = getDb();
   const rows = await db
     .select()
@@ -107,6 +124,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 }
 
 export async function getPublishedFaqs(category?: string): Promise<Faq[]> {
+  if (!hasDatabase()) return staticFaqs(category);
   const db = getDb();
   const whereClause = category
     ? and(eq(faqs.isPublished, true), eq(faqs.category, category))
@@ -122,6 +140,7 @@ export async function getPublishedFaqs(category?: string): Promise<Faq[]> {
 export async function getSiteSettingsMap(): Promise<
   Record<string, Record<string, unknown>>
 > {
+  if (!hasDatabase()) return staticSiteSettings();
   const db = getDb();
   const rows = await db.select().from(siteSettings);
   return Object.fromEntries(rows.map((r) => [r.key, r.value]));
@@ -130,6 +149,7 @@ export async function getSiteSettingsMap(): Promise<
 export async function getSiteSetting<T = Record<string, unknown>>(
   key: string
 ): Promise<T | null> {
+  if (!hasDatabase()) return (staticSiteSettings()[key] as T | undefined) ?? null;
   const db = getDb();
   const rows = await db
     .select()

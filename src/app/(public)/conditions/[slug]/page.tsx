@@ -4,9 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Info } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getCachedConditionBySlug } from "@/lib/db/cached";
+import { getCachedConditionBySlug, getCachedConditions } from "@/lib/db/cached";
 import { Button, Card, Container, Eyebrow, Skeleton } from "@/components/ui";
 import { MarkdownRenderer } from "@/components/shared/MarkdownRenderer";
+
+export async function generateStaticParams() {
+  const items = await getCachedConditions();
+  return items.map((item) => ({ slug: item.slug }));
+}
 
 export async function generateMetadata({
   params,

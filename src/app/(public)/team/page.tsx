@@ -83,7 +83,7 @@ export default async function TeamPage() {
                       alt={member.name}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   ) : (
                     <UserCheck className="h-12 w-12 text-gold/60" aria-hidden="true" />

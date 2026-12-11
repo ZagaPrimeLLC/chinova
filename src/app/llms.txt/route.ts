@@ -13,6 +13,8 @@ import {
  * Provides AI assistants and search agents with verified clinic facts, services,
  * conditions, insurance plans, FAQs, and article links.
  */
+export const dynamic = "force-static";
+
 export async function GET() {
   const base = siteConfig.url.replace(/\/$/, "");
 
