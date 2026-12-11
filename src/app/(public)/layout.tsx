@@ -5,6 +5,7 @@ import { CrisisStrip } from "@/components/layout/CrisisStrip";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { CookieNotice } from "@/components/layout/CookieNotice";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
@@ -25,6 +26,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <CrisisStrip />
       <Footer />
       <MobileActionBar />
+      <ScrollToTop />
       <CookieNotice />
     </div>
   );
