@@ -24,6 +24,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The blog used to live at /resources.
+  async redirects() {
+    return [
+      { source: "/resources", destination: "/blog", permanent: true },
+      { source: "/resources/:slug", destination: "/blog/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

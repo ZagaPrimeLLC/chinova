@@ -60,10 +60,14 @@ export const siteConfig = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Conditions", href: "/conditions" },
-    { label: "Resources", href: "/resources" },
+    { label: "Blog", href: "/blog" },
+    { label: "Events", href: "/events" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
+
+  // Extra footer links that are not in the main menu.
+  footerExtraLinks: [{ label: "Insurance", href: "/insurance" }] satisfies NavItem[],
 
   footerServices: [
     { label: "Psychiatric Evaluation", href: "/services/psychiatric-evaluation" },

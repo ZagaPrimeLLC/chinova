@@ -11,6 +11,9 @@ In Workers Builds use:
 
 - Build command: `npx opennextjs-cloudflare build`
 - Deploy command: `npx opennextjs-cloudflare deploy`
+- Preview command: `npx opennextjs-cloudflare populateCache remote && npx wrangler preview`
+
+Every branch other than the production branch builds to its own preview URL. Preview bindings live in the `previews` block of `wrangler.jsonc`.
 
 ## Settings
 
