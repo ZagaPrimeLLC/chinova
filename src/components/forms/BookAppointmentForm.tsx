@@ -19,6 +19,8 @@ import {
   type AppointmentFormValues,
 } from "@/lib/validations/forms";
 import { cn } from "@/lib/utils";
+import { REFERRAL_ASKS_NAME, REFERRAL_SOURCES, type ReferralSource } from "@/config/referral";
+import { sessionChannel, track } from "@/lib/analytics/client";
 import {
   Button,
   Card,
@@ -70,6 +72,9 @@ export function BookAppointmentForm({
       email: "",
       preferredContact: "phone",
       consentGiven: false,
+      referralSource: "",
+      referralDetail: "",
+      trafficSource: "",
       website: "",
       formLoadedAt: 1,
     },
@@ -82,6 +87,8 @@ export function BookAppointmentForm({
   const consultationType = useWatch({ control, name: "consultationType" });
   const preferredTime = useWatch({ control, name: "preferredTime" });
   const noteValue = useWatch({ control, name: "note" }) ?? "";
+  const referralSource = useWatch({ control, name: "referralSource" }) ?? "";
+  const asksReferrerName = REFERRAL_ASKS_NAME.includes(referralSource as ReferralSource);
 
   const handleNext = async () => {
     setServerError(null);
@@ -102,7 +109,7 @@ export function BookAppointmentForm({
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, trafficSource: sessionChannel() ?? "" }),
       });
       const data = (await res.json()) as {
         ok?: boolean;
@@ -118,6 +125,7 @@ export function BookAppointmentForm({
         return;
       }
 
+      track("booking_submitted");
       setSubmittedId(data.id ?? "confirmed");
       toast({
         title: "Request Received",
@@ -414,8 +422,8 @@ export function BookAppointmentForm({
               <Input
                 type="tel"
                 label="Phone Number"
-                placeholder="0803 123 4567 or +234..."
-                hint="Accepts Nigerian (+234 / 0xx) and international formats."
+                placeholder="(973) 555-0123"
+                hint="US number, or international with a leading +."
                 required
                 error={errors.phone?.message}
                 {...register("phone")}
@@ -441,6 +449,25 @@ export function BookAppointmentForm({
               error={errors.preferredContact?.message}
               {...register("preferredContact")}
             />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Select
+                label="How did you hear about us? (Optional)"
+                placeholder="Choose one"
+                options={REFERRAL_SOURCES.map((r) => ({ value: r.value, label: r.label }))}
+                error={errors.referralSource?.message}
+                {...register("referralSource")}
+              />
+              {asksReferrerName && (
+                <Input
+                  label="Who referred you? (Optional)"
+                  placeholder="Name or organization"
+                  hint="Helps us thank the people who send patients our way."
+                  error={errors.referralDetail?.message}
+                  {...register("referralDetail")}
+                />
+              )}
+            </div>
 
             <Checkbox
               label={

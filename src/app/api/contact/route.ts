@@ -4,6 +4,7 @@ import { hasDatabase } from "@/lib/db/static-content";
 import { contactMessages, getDb } from "@/lib/db";
 import { contactSchema } from "@/lib/validations/forms";
 import { validateSubmissionSecurity } from "@/lib/security/spam";
+import { CRM_URL, notifySlack } from "@/lib/slack";
 import {
   getClinicNotificationRecipient,
   sendNotification,
@@ -83,6 +84,8 @@ export async function POST(request: Request) {
         message: parsed.data.message,
       })
       .returning({ id: contactMessages.id });
+
+    await notifySlack(`:envelope: New message from the website contact form. Open the CRM inbox: ${CRM_URL}/dashboard/inbox`);
 
     const clinicRecipient = getClinicNotificationRecipient();
     if (clinicRecipient) {

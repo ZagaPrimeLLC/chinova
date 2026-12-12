@@ -1,4 +1,5 @@
 import {
+  bigserial,
   boolean,
   index,
   integer,
@@ -105,6 +106,11 @@ export const appointmentRequests = pgTable(
     }),
     note: text("note"),
     consentGiven: boolean("consent_given").notNull().default(false),
+    // How the patient found us (asked on the form) and the traffic channel the
+    // visit came from (set by the site tracker). Marketing attribution only.
+    referralSource: text("referral_source"),
+    referralDetail: text("referral_detail"),
+    trafficSource: text("traffic_source"),
     status: text("status")
       .$type<"new" | "contacted" | "confirmed" | "completed" | "cancelled">()
       .notNull()
@@ -201,3 +207,34 @@ export type Article = typeof articles.$inferSelect;
 export type Faq = typeof faqs.$inferSelect;
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
 export type SiteSetting = typeof siteSettings.$inferSelect;
+
+/**
+ * First-party, cookieless website analytics. No IP addresses, names or form
+ * contents are stored: `visitorId` is a salted hash that changes every day, and
+ * `sessionId` is a random id the browser keeps only until the tab is closed.
+ */
+export const siteEvents = pgTable(
+  "site_events",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    name: text("name").notNull(), // pageview | book_click | call_click | email_click | booking_submitted | contact_submitted
+    path: text("path").notNull(),
+    referrerHost: text("referrer_host"),
+    source: text("source").notNull().default("direct"), // channel: google, zocdoc, psychology_today, facebook, direct ...
+    medium: text("medium"),
+    campaign: text("campaign"),
+    device: text("device"), // mobile | tablet | desktop
+    country: text("country"),
+    region: text("region"),
+    visitorId: text("visitor_id").notNull(),
+    sessionId: text("session_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("site_events_created_at_idx").on(table.createdAt),
+    index("site_events_name_created_idx").on(table.name, table.createdAt),
+    index("site_events_session_idx").on(table.sessionId),
+  ]
+);
+
+export type SiteEvent = typeof siteEvents.$inferSelect;

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, CheckCircle2, Lock } from "lucide-react";
 import { contactSchema, type ContactFormValues } from "@/lib/validations/forms";
 import { Button, Card, Input, Textarea, useToast } from "@/components/ui";
+import { track } from "@/lib/analytics/client";
 
 export function ContactForm() {
   const { toast } = useToast();
@@ -55,6 +56,7 @@ export function ContactForm() {
         return;
       }
 
+      track("contact_submitted");
       setSubmitted(true);
       reset();
       toast({
@@ -145,7 +147,7 @@ export function ContactForm() {
           <Input
             type="tel"
             label="Phone Number (Optional)"
-            placeholder="0803 123 4567 or +234..."
+            placeholder="(973) 555-0123"
             error={errors.phone?.message}
             {...register("phone")}
           />

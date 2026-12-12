@@ -4,6 +4,8 @@ import { hasDatabase } from "@/lib/db/static-content";
 import { appointmentRequests, getDb } from "@/lib/db";
 import { appointmentSchema } from "@/lib/validations/forms";
 import { validateSubmissionSecurity } from "@/lib/security/spam";
+import { REFERRAL_SOURCES } from "@/config/referral";
+import { CRM_URL, notifySlack } from "@/lib/slack";
 import {
   getClinicNotificationRecipient,
   sendNotification,
@@ -87,9 +89,17 @@ export async function POST(request: Request) {
         clinicianId: parsed.data.clinicianId || null,
         note: parsed.data.note || null,
         consentGiven: parsed.data.consentGiven,
+        referralSource: parsed.data.referralSource || null,
+        referralDetail: parsed.data.referralDetail || null,
+        trafficSource: parsed.data.trafficSource || null,
         status: "new",
       })
       .returning({ id: appointmentRequests.id });
+
+    const heardFrom = REFERRAL_SOURCES.find((r) => r.value === parsed.data.referralSource)?.label;
+    await notifySlack(
+      `:calendar: New appointment request on the website${heardFrom ? ` (heard about us: ${heardFrom})` : ""}. Open the CRM inbox: ${CRM_URL}/dashboard/inbox`
+    );
 
     const clinicRecipient = getClinicNotificationRecipient();
     if (clinicRecipient) {

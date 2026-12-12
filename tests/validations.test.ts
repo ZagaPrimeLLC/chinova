@@ -5,10 +5,10 @@ import { appointmentSchema, contactSchema } from "../src/lib/validations/forms";
 import { serviceAdminSchema } from "../src/lib/validations/admin";
 
 describe("Phone normalization", () => {
-  it("normalizes Nigerian local 0xx numbers to +234", () => {
-    assert.equal(normalizePhoneNumber("0803 123 4567"), "+2348031234567");
-    assert.equal(normalizePhoneNumber("2348031234567"), "+2348031234567");
-    assert.equal(isValidPhoneNumber("08031234567"), true);
+  it("normalizes US numbers to +1", () => {
+    assert.equal(normalizePhoneNumber("(973) 555-0123"), "+19735550123");
+    assert.equal(normalizePhoneNumber("1 973 555 0123"), "+19735550123");
+    assert.equal(isValidPhoneNumber("9735550123"), true);
   });
 
   it("allows valid international numbers", () => {
@@ -27,7 +27,7 @@ describe("appointmentSchema", () => {
       preferredTime: "morning",
       note: "Looking for an initial consultation.",
       fullName: "Adaeze Okafor",
-      phone: "08031234567",
+      phone: "973-555-0123",
       email: "adaeze@example.com",
       preferredContact: "whatsapp",
       consentGiven: true,
@@ -36,7 +36,7 @@ describe("appointmentSchema", () => {
     });
     assert.equal(result.success, true);
     if (result.success) {
-      assert.equal(result.data.phone, "+2348031234567");
+      assert.equal(result.data.phone, "+19735550123");
     }
   });
 
@@ -47,7 +47,7 @@ describe("appointmentSchema", () => {
       preferredTime: "evening",
       note: "a".repeat(501),
       fullName: "Test User",
-      phone: "08031234567",
+      phone: "973-555-0123",
       email: "test@example.com",
       preferredContact: "email",
       consentGiven: false,

@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
               1. Minimal Information Collection
             </h2>
             <p>
-              [PLACEHOLDER — Review with legal counsel before launch.] Our online
+              Our online
               appointment request and contact forms collect only the contact
               details and scheduling preferences necessary to respond to your inquiry.
               We do not ask for detailed medical histories, diagnoses, or sensitive
@@ -54,6 +54,13 @@ export default function PrivacyPolicyPage() {
               We use only essential session and security cookies needed for the site to
               function reliably. We never sell, rent, or share your personal information
               with third-party advertisers.
+            </p>
+            <p className="mt-3">
+              To understand which pages help people find care, we count visits ourselves
+              without cookies. We record the page, the website or campaign that sent you,
+              your device type and approximate region, never your name, IP address or anything
+              you type into a form. Choosing &quot;Essential Only&quot; on our cookie notice, or
+              turning on Global Privacy Control in your browser, switches this off.
             </p>
           </Card>
 

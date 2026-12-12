@@ -52,8 +52,9 @@ export function CookieNotice() {
         <ShieldCheck className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
         <div className="flex-1 text-[13px] text-ink-muted leading-relaxed">
           <p>
-            We use essential cookies to keep this site secure. Optional analytics
-            only load if you consent. We never sell your data.{" "}
+            We use essential cookies to keep this site secure, and count visits
+            anonymously, without cookies, so we can improve the site. Choose
+            Essential Only to turn visit counting off. We never sell your data.{" "}
             <Link href="/privacy-policy" className="text-forest-deep underline underline-offset-2">
               Privacy Policy
             </Link>

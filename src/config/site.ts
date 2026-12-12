@@ -80,8 +80,8 @@ export const siteConfig = {
   legalLinks: [
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms of Service", href: "/terms" },
-    { label: "Notice of Privacy Practices", href: "/privacy-policy#hipaa" },
-    { label: "Accessibility", href: "/terms#accessibility" },
+    { label: "Notice of Privacy Practices", href: "/notice-of-privacy-practices" },
+    { label: "Accessibility", href: "/accessibility" },
   ] satisfies NavItem[],
 
   // [PLACEHOLDER] Replace with verified social profiles or remove unused ones

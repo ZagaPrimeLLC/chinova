@@ -26,7 +26,7 @@ export default function TermsPage() {
               1. Informational Purpose Only
             </h2>
             <p>
-              [PLACEHOLDER — Review with legal counsel before launch.] Content on this
+              Content on this
               website is provided for general educational purposes and does not
               constitute medical advice, psychiatric diagnosis, or a
               clinician–patient relationship. Submitting an inquiry or appointment

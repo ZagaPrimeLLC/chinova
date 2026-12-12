@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isValidPhoneNumber, normalizePhoneNumber } from "./phone";
+import { REFERRAL_VALUES } from "@/config/referral";
 
 function getTodayIsoDate(): string {
   return new Date().toISOString().split("T")[0] ?? "";
@@ -51,13 +52,16 @@ export const appointmentSchema = z.object({
     .min(7, "Please enter a valid phone number.")
     .refine(isValidPhoneNumber, {
       message:
-        "Please enter a valid phone number (e.g. 0803 123 4567, +234..., or international).",
+        "Please enter a valid phone number (e.g. 973-555-0123, or international with +).",
     })
     .transform(normalizePhoneNumber),
   email: z.string().trim().email("Please enter a valid email address."),
   preferredContact: z.enum(["phone", "whatsapp", "email"], {
     message: "Please choose your preferred contact method.",
   }),
+  referralSource: z.enum(REFERRAL_VALUES).optional().or(z.literal("")),
+  referralDetail: z.string().trim().max(120, "Please keep this under 120 characters.").optional().or(z.literal("")),
+  trafficSource: z.string().max(40).regex(/^[a-z_]*$/).optional().or(z.literal("")),
   consentGiven: z.boolean().refine((v) => v === true, {
     message: "Please confirm your consent so we may contact you.",
   }),

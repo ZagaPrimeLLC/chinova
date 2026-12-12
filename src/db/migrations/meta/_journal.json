@@ -8,6 +8,13 @@
       "when": 1794850070744,
       "tag": "0000_easy_roxanne_simpson",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797085882499,
+      "tag": "0001_analytics_and_referrals",
+      "breakpoints": true
     }
   ]
 }

@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { CookieNotice } from "@/components/layout/CookieNotice";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
+import { SiteTracker } from "@/components/layout/SiteTracker";
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
@@ -28,6 +29,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <MobileActionBar />
       <ScrollToTop />
       <CookieNotice />
+      <SiteTracker />
     </div>
   );
 }
