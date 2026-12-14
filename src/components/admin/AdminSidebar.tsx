@@ -5,12 +5,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
-  CalendarCheck,
   ExternalLink,
   FileText,
   LayoutDashboard,
   LogOut,
-  Mail,
   Settings,
   Users,
 } from "lucide-react";
@@ -18,8 +16,6 @@ import { cn } from "@/lib/utils";
 
 const ADMIN_NAV = [
   { label: "Overview", href: "/admin", icon: LayoutDashboard },
-  { label: "Appointments", href: "/admin/appointments", icon: CalendarCheck },
-  { label: "Messages", href: "/admin/messages", icon: Mail },
   { label: "Content", href: "/admin/content", icon: FileText },
   { label: "Subscribers", href: "/admin/subscribers", icon: Users },
   { label: "Settings", href: "/admin/settings", icon: Settings },

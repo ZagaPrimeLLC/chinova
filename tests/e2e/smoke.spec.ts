@@ -16,30 +16,17 @@ test.describe("Chinova Smoke Suite", () => {
     ).toBeVisible();
   });
 
-  test("3-step appointment booking flow validates and submits", async ({
+  test("booking and contact pages link out and collect nothing", async ({
     page,
+    request,
   }) => {
-    await page.goto("/book-appointment");
-    await page.getByRole("button", { name: /Continue/i }).click();
-
-    const tomorrow = new Date(Date.now() + 86_400_000)
-      .toISOString()
-      .split("T")[0]!;
-    await page.getByLabel(/Preferred Date/i).fill(tomorrow);
-    await page.getByRole("button", { name: /Continue/i }).click();
-
-    await page.getByLabel(/Full Name/i).fill("Playwright Smoke Test");
-    await page.getByLabel(/Phone Number/i).fill("08031234567");
-    await page.getByLabel(/Email Address/i).fill("smoke@example.com");
-    await page.getByRole("checkbox").check();
-
-    // Wait >2.5s to satisfy anti-bot minimum-submit-time check
-    await page.waitForTimeout(2600);
-    await page.getByRole("button", { name: /Submit Request/i }).click();
-
-    await expect(
-      page.getByRole("heading", { name: /Your request has been received/i })
-    ).toBeVisible();
+    for (const path of ["/book-appointment", "/contact"]) {
+      await page.goto(path);
+      await expect(page.locator("main input, main textarea, main select")).toHaveCount(0);
+      await expect(page.locator('main a[href^="tel:"]').first()).toBeVisible();
+    }
+    expect((await request.post("/api/appointments", { data: {} })).status()).toBe(404);
+    expect((await request.post("/api/contact", { data: {} })).status()).toBe(404);
   });
 
   test("admin login protects /admin and signs in with seeded credentials", async ({

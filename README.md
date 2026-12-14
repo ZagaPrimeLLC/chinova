@@ -27,7 +27,7 @@ Public website, appointment intake, and staff admin portal for **Chinova Psychia
    - `ADMIN_EMAIL` / `ADMIN_PASSWORD` — Initial admin account created by `npm run db:seed`
    - `NEXT_PUBLIC_SITE_URL` — `http://localhost:3000`
 
-   See `.env.example` for optional integrations (`CLINIC_NOTIFY_EMAIL`, `RESEND_API_KEY`, `BLOB_READ_WRITE_TOKEN`, and Cloudflare Turnstile keys).
+   See `.env.example` for the patient-portal links (`NEXT_PUBLIC_EHR_BOOKING_URL`, `NEXT_PUBLIC_EHR_PORTAL_URL`) and `BLOB_READ_WRITE_TOKEN`. The site takes no patient submissions: booking and messages happen in the clinic's EHR.
 
 3. **Run database migrations and seed data**
 

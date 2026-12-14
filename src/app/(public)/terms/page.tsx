@@ -29,8 +29,7 @@ export default function TermsPage() {
               Content on this
               website is provided for general educational purposes and does not
               constitute medical advice, psychiatric diagnosis, or a
-              clinician–patient relationship. Submitting an inquiry or appointment
-              request does not establish care until confirmed by our practice.
+              clinician–patient relationship. Requesting an appointment does not establish care until it is confirmed by our practice.
             </p>
           </Card>
 

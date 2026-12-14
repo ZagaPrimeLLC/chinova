@@ -4,10 +4,8 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { eq } from "drizzle-orm";
 import { requireAdminSession } from "@/lib/auth-guard";
 import {
-  appointmentRequests,
   articles,
   conditions,
-  contactMessages,
   faqs,
   getDb,
   services,
@@ -15,11 +13,9 @@ import {
   teamMembers,
 } from "@/lib/db";
 import {
-  appointmentUpdateSchema,
   articleAdminSchema,
   conditionAdminSchema,
   faqAdminSchema,
-  messageActionSchema,
   serviceAdminSchema,
   siteSettingsAdminSchema,
   teamMemberAdminSchema,
@@ -30,78 +26,6 @@ function parseLines(raw: string): string[] {
     .split("\n")
     .map((s) => s.trim())
     .filter(Boolean);
-}
-
-/* ============================================================================
- * Appointment Requests
- * ========================================================================== */
-
-export async function updateAppointmentRequestAction(input: unknown) {
-  await requireAdminSession();
-  const parsed = appointmentUpdateSchema.parse(input);
-  const db = getDb();
-
-  await db
-    .update(appointmentRequests)
-    .set({
-      status: parsed.status,
-      internalNotes: parsed.internalNotes ?? null,
-      updatedAt: new Date(),
-    })
-    .where(eq(appointmentRequests.id, parsed.id));
-
-  revalidatePath("/admin");
-  revalidatePath("/admin/appointments");
-  return { ok: true };
-}
-
-/* ============================================================================
- * Contact Messages
- * ========================================================================== */
-
-export async function toggleMessageReadAction(input: unknown, isRead: boolean) {
-  await requireAdminSession();
-  const { id } = messageActionSchema.parse(input);
-  const db = getDb();
-
-  await db
-    .update(contactMessages)
-    .set({ isRead })
-    .where(eq(contactMessages.id, id));
-
-  revalidatePath("/admin");
-  revalidatePath("/admin/messages");
-  return { ok: true };
-}
-
-export async function toggleMessageArchiveAction(
-  input: unknown,
-  isArchived: boolean
-) {
-  await requireAdminSession();
-  const { id } = messageActionSchema.parse(input);
-  const db = getDb();
-
-  await db
-    .update(contactMessages)
-    .set({ isArchived })
-    .where(eq(contactMessages.id, id));
-
-  revalidatePath("/admin");
-  revalidatePath("/admin/messages");
-  return { ok: true };
-}
-
-export async function deleteMessageAction(input: unknown) {
-  await requireAdminSession();
-  const { id } = messageActionSchema.parse(input);
-  const db = getDb();
-
-  await db.delete(contactMessages).where(eq(contactMessages.id, id));
-
-  revalidatePath("/admin");
-  revalidatePath("/admin/messages");
-  return { ok: true };
 }
 
 /* ============================================================================

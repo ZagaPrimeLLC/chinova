@@ -196,8 +196,8 @@ export default function AboutPage() {
                   Privacy &amp; Confidentiality Charter
                 </h2>
                 <p className="text-[15px] text-ink-muted leading-relaxed">
-                  Discretion is central to everything we do. Our online forms collect only
-                  the minimal contact information needed to coordinate your visit, and all
+                  Discretion is central to everything we do. This website does not collect your personal
+                  or health details. Scheduling and messages happen in our secure patient portal, and all
                   clinical records are protected under strict confidentiality standards.
                 </p>
               </div>

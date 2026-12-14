@@ -144,7 +144,7 @@ export default async function FaqPage() {
                       Book an Appointment
                     </Button>
                     <Button href="/contact" variant="secondary" size="md">
-                      Send a Message
+                      Office Details
                     </Button>
                   </div>
 

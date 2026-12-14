@@ -11,8 +11,8 @@ import { siteConfig } from "@/config/site";
  * reversed, and the same person gets a new id every day.
  */
 const EVENT_NAMES = [
-  "pageview", "book_click", "call_click", "email_click", "whatsapp_click",
-  "booking_submitted", "contact_submitted",
+  "pageview", "book_click", "call_click", "email_click",
+  "ehr_book_click", "ehr_portal_click",
 ] as const;
 
 const payload = z.object({

@@ -2,16 +2,6 @@ import { z } from "zod";
 
 const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export const appointmentUpdateSchema = z.object({
-  id: z.string().uuid(),
-  status: z.enum(["new", "contacted", "confirmed", "completed", "cancelled"]),
-  internalNotes: z.string().max(2000).optional().nullable(),
-});
-
-export const messageActionSchema = z.object({
-  id: z.string().uuid(),
-});
-
 export const serviceAdminSchema = z.object({
   id: z.string().uuid().optional(),
   slug: z

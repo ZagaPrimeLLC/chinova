@@ -81,69 +81,6 @@ export const teamMembers = pgTable(
   ]
 );
 
-export const appointmentRequests = pgTable(
-  "appointment_requests",
-  {
-    id: uuid("id").defaultRandom().primaryKey(),
-    fullName: text("full_name").notNull(),
-    phone: text("phone").notNull(),
-    email: text("email").notNull(),
-    preferredContact: text("preferred_contact")
-      .$type<"phone" | "whatsapp" | "email">()
-      .notNull(),
-    serviceId: uuid("service_id").references(() => services.id, {
-      onDelete: "set null",
-    }),
-    consultationType: text("consultation_type")
-      .$type<"in_person" | "online">()
-      .notNull(),
-    preferredDate: text("preferred_date").notNull(),
-    preferredTime: text("preferred_time")
-      .$type<"morning" | "afternoon" | "evening">()
-      .notNull(),
-    clinicianId: uuid("clinician_id").references(() => teamMembers.id, {
-      onDelete: "set null",
-    }),
-    note: text("note"),
-    consentGiven: boolean("consent_given").notNull().default(false),
-    // How the patient found us (asked on the form) and the traffic channel the
-    // visit came from (set by the site tracker). Marketing attribution only.
-    referralSource: text("referral_source"),
-    referralDetail: text("referral_detail"),
-    trafficSource: text("traffic_source"),
-    status: text("status")
-      .$type<"new" | "contacted" | "confirmed" | "completed" | "cancelled">()
-      .notNull()
-      .default("new"),
-    internalNotes: text("internal_notes"),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
-  },
-  (table) => [
-    index("appointment_requests_status_idx").on(table.status),
-    index("appointment_requests_created_at_idx").on(table.createdAt),
-  ]
-);
-
-export const contactMessages = pgTable(
-  "contact_messages",
-  {
-    id: uuid("id").defaultRandom().primaryKey(),
-    name: text("name").notNull(),
-    email: text("email").notNull(),
-    phone: text("phone"),
-    subject: text("subject").notNull(),
-    message: text("message").notNull(),
-    isRead: boolean("is_read").notNull().default(false),
-    isArchived: boolean("is_archived").notNull().default(false),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-  },
-  (table) => [
-    index("contact_messages_read_idx").on(table.isRead, table.isArchived),
-    index("contact_messages_created_at_idx").on(table.createdAt),
-  ]
-);
-
 export const articles = pgTable(
   "articles",
   {
@@ -201,8 +138,6 @@ export type AdminUser = typeof adminUsers.$inferSelect;
 export type Service = typeof services.$inferSelect;
 export type Condition = typeof conditions.$inferSelect;
 export type TeamMember = typeof teamMembers.$inferSelect;
-export type AppointmentRequest = typeof appointmentRequests.$inferSelect;
-export type ContactMessage = typeof contactMessages.$inferSelect;
 export type Article = typeof articles.$inferSelect;
 export type Faq = typeof faqs.$inferSelect;
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
@@ -217,7 +152,7 @@ export const siteEvents = pgTable(
   "site_events",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    name: text("name").notNull(), // pageview | book_click | call_click | email_click | booking_submitted | contact_submitted
+    name: text("name").notNull(), // pageview | book_click | call_click | email_click | ehr_book_click | ehr_portal_click
     path: text("path").notNull(),
     referrerHost: text("referrer_host"),
     source: text("source").notNull().default("direct"), // channel: google, zocdoc, psychology_today, facebook, direct ...

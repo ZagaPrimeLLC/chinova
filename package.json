@@ -15,7 +15,6 @@
     "db:push": "drizzle-kit push",
     "db:seed": "tsx src/db/seed.ts",
     "db:studio": "drizzle-kit studio",
-    "test:unit": "tsx --test tests/validations.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {

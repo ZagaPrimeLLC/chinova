@@ -35,7 +35,6 @@ import {
 } from "@/components/ui";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { NewsletterSignup } from "@/components/shared/NewsletterSignup";
-import { ContactForm } from "@/components/forms/ContactForm";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} — Private Mental Healthcare Sanctuary`,
@@ -206,7 +205,7 @@ export default async function HomePage() {
               {
                 step: "01",
                 title: "Call to schedule",
-                body: "Reach us at (908) 280-1337 or submit a confidential appointment request online.",
+                body: "Call us at (908) 280-1337 or request a visit through our secure patient portal.",
               },
               {
                 step: "02",
@@ -596,7 +595,7 @@ export default async function HomePage() {
               <SectionHeading
                 eyebrow="Contact Us"
                 title="We’re here when you’re ready"
-                description="Have a question about insurance, availability within 7 days, or whether Chinova is the right fit? Reach out in confidence."
+                description="Have a question about insurance, availability within 7 days, or whether Chinova is the right fit? Call the office and we will help."
               />
 
               <div className="space-y-4 text-[15px] text-ink-muted pt-2">
@@ -647,7 +646,23 @@ export default async function HomePage() {
             </div>
 
             <div className="lg:col-span-7">
-              <ContactForm />
+              <div className="rounded-2xl border border-sage-border bg-white p-7 sm:p-10 space-y-5">
+                <h3 className="font-serif text-[26px] text-forest-deep font-medium">
+                  Ready to book, or have a question?
+                </h3>
+                <p className="text-[15px] leading-[1.75] text-ink-muted">
+                  Appointments and messages about your care go through our secure patient
+                  portal or the office phone, so your details never pass through this website.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Button href="/book-appointment" variant="primary" size="lg">
+                    Book an Appointment
+                  </Button>
+                  <Button href={siteConfig.contact.phoneHref} variant="secondary" size="lg">
+                    Call {siteConfig.contact.phoneDisplay}
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
         </Container>

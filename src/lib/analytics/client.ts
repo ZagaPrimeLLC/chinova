@@ -1,7 +1,5 @@
 "use client";
 
-import { classifySource, type Channel } from "./source";
-
 /**
  * Browser half of the cookieless analytics. The session id and the landing
  * attribution live in sessionStorage, which the browser clears when the tab
@@ -58,11 +56,4 @@ export function track(name: string, path: string = location.pathname): void {
     if (navigator.sendBeacon?.(new URL("/api/t", location.origin).toString(), new Blob([body], { type: "text/plain" }))) return;
   } catch {}
   fetch("/api/t", { method: "POST", body, keepalive: true, headers: { "content-type": "text/plain" } }).catch(() => {});
-}
-
-/** The channel this visit came from, for attaching to a booking request. */
-export function sessionChannel(): Channel | null {
-  if (typeof window === "undefined") return null;
-  const { a } = session();
-  return classifySource({ referrerHost: a.r, utmSource: a.us, utmMedium: a.um, siteHost: location.host });
 }
