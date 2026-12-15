@@ -66,7 +66,12 @@ export function MotionVideo({
   }, [video, failed]);
 
   useEffect(() => {
-    if (source) player.current?.play().catch(() => undefined);
+    const v = player.current;
+    if (!source || !v) return;
+    // React does not write the muted attribute; iOS Safari needs it set before autoplay.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.play().catch(() => undefined);
   }, [source]);
 
   return (

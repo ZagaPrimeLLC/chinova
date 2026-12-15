@@ -60,9 +60,9 @@ export default async function FaqPage() {
       {faqs.length > 0 && <JsonLd data={faqSchema} />}
 
       {/* Hero Header */}
-      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border py-14 md:py-20 lg:min-h-[460px] lg:flex lg:items-center">
+      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border pb-14 lg:py-20 lg:min-h-[460px] lg:flex lg:items-center">
         <HeaderAccent image="/images/page-faq.webp" alt="A woman takes notes at her kitchen table while asking questions on the phone" />
-        <Container className="relative z-10 w-full">
+        <Container className="relative z-10 w-full pt-10 lg:pt-0">
           <Stagger immediate className="max-w-3xl lg:max-w-[52%]">
             <SectionHeading
               eyebrow="Frequently Asked Questions"

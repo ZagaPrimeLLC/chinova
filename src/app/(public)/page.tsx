@@ -633,7 +633,7 @@ export default async function HomePage() {
                   <Mail className="h-5 w-5 text-gold shrink-0" aria-hidden="true" />
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="text-ink-muted hover:text-forest-deep transition-colors"
+                    className="min-w-0 break-all text-ink-muted hover:text-forest-deep transition-colors"
                   >
                     {siteConfig.contact.email}
                   </a>

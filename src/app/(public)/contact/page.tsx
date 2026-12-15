@@ -71,9 +71,9 @@ export default function ContactPage() {
 
                 <div className="flex items-start gap-3">
                   <Mail className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <div className="font-medium text-forest-deep">Email (general questions only)</div>
-                    <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-forest-deep transition-colors">
+                    <a href={`mailto:${siteConfig.contact.email}`} className="break-all hover:text-forest-deep transition-colors">
                       {siteConfig.contact.email}
                     </a>
                     <div className="text-[13px] mt-1">Please do not email health or personal details.</div>

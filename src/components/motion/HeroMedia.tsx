@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { focusFor, loopFor } from "@/config/media";
 import { MotionVideo } from "./MotionVideo";
 import { Float, Parallax } from "./Parallax";
@@ -29,15 +28,14 @@ export function HeroMedia({ image, alt }: { image: string; alt: string }) {
  */
 export function HeaderAccent({ image, alt }: { image: string; alt: string }) {
   return (
-    <div className="absolute inset-y-0 right-0 w-full opacity-15 lg:w-[46%] lg:opacity-100">
-      <Image
-        src={image}
+    <div className="relative h-60 w-full sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%]">
+      <MotionVideo
+        video={loopFor(image)}
+        poster={image}
         alt={alt}
-        fill
         priority
         sizes="(max-width: 1024px) 100vw, 46vw"
-        style={{ objectPosition: focusFor(image) }}
-        className="object-cover"
+        focus={focusFor(image)}
       />
       <div
         aria-hidden="true"
@@ -61,13 +59,12 @@ export function PhotoBand({
     <Float
       className={`relative w-full overflow-hidden rounded-3xl border border-gold/30 bg-sage-low shadow-xl ${className ?? ""}`}
     >
-      <Image
-        src={image}
+      <MotionVideo
+        video={loopFor(image)}
+        poster={image}
         alt={alt}
-        fill
         sizes="(max-width: 1280px) 100vw, 1200px"
-        style={{ objectPosition: focusFor(image) }}
-        className="object-cover"
+        focus={focusFor(image)}
       />
     </Float>
   );
