@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import { loopFor } from "@/config/media";
+import { MotionVideo } from "@/components/motion/MotionVideo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -77,6 +79,18 @@ async function ServiceDetailContent({
         <p className="text-[18px] text-ink-muted leading-relaxed mb-8 pb-8 border-b border-sage">
           {service.shortDescription}
         </p>
+
+        {service.imageUrl && (
+          <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl border border-sage-border bg-sage-low">
+            <MotionVideo
+              video={loopFor(service.imageUrl)}
+              poster={service.imageUrl}
+              alt={service.title}
+              priority
+              sizes="(max-width: 1024px) 100vw, 760px"
+            />
+          </div>
+        )}
 
         <MarkdownRenderer content={service.body} />
       </div>

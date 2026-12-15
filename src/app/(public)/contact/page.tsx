@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PhotoBand } from "@/components/motion/HeroMedia";
 import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Button, Card, Container, SectionHeading } from "@/components/ui";
@@ -26,7 +27,13 @@ export default function ContactPage() {
           title="Reach out in complete confidence"
           description="Have a question about our services, availability, or how to begin? Call the office. For anything about your own care, use the patient portal."
           as="h1"
-          className="mb-12"
+          className="mb-10"
+        />
+
+        <PhotoBand
+          image="/images/page-contact.webp"
+          alt="A tree-lined path leads to the entrance of a brick office building"
+          className="mb-12 aspect-[16/9] sm:aspect-[3/1]"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

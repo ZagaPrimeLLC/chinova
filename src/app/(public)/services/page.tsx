@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { FALLBACK_IMAGE, loopFor } from "@/config/media";
+import { MotionVideo } from "@/components/motion/MotionVideo";
+import { Stagger } from "@/components/motion/Stagger";
+import { HeroMedia } from "@/components/motion/HeroMedia";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getCachedServices } from "@/lib/db/cached";
@@ -33,20 +36,16 @@ export default async function ServicesPage() {
     <>
       {/* Full-Bleed Photo Hero */}
       <section className="relative w-full min-h-[420px] sm:min-h-[480px] flex items-center bg-forest-deep text-cream overflow-hidden py-20">
-        <Image
-          src="/images/services-hero.jpg"
-          alt="Psychiatric nurse and patient conversing warmly at Chinova"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+        <HeroMedia
+          image="/images/services-hero.webp"
+          alt="A young man listens and nods during a conversation with his clinician"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/50"
+          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-forest-deep/20"
         />
         <Container size="wide" className="relative z-10">
-          <div className="max-w-3xl">
+          <Stagger immediate delay={0.15} className="max-w-3xl">
             <p className="text-[12px] uppercase tracking-[0.2em] text-gold-soft font-semibold mb-3">
               Our Services
             </p>
@@ -71,7 +70,7 @@ export default async function ServicesPage() {
                 Conditions We Treat
               </Button>
             </div>
-          </div>
+          </Stagger>
         </Container>
       </section>
 
@@ -101,12 +100,11 @@ export default async function ServicesPage() {
                 >
                   <div>
                     <div className="relative h-52 bg-sage-low border-b border-sage">
-                      <Image
-                        src={service.imageUrl ?? "/images/services-hero.jpg"}
+                      <MotionVideo
+                        video={loopFor(service.imageUrl)}
+                        poster={service.imageUrl ?? FALLBACK_IMAGE}
                         alt={service.title}
-                        fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover"
                       />
                     </div>
                     <div className="p-6 pb-4">

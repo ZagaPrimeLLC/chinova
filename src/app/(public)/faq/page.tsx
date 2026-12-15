@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Stagger } from "@/components/motion/Stagger";
+import { HeaderAccent } from "@/components/motion/HeroMedia";
 import { HelpCircle, Mail, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getCachedFaqs } from "@/lib/db/cached";
@@ -58,9 +60,10 @@ export default async function FaqPage() {
       {faqs.length > 0 && <JsonLd data={faqSchema} />}
 
       {/* Hero Header */}
-      <section className="bg-sage/70 border-b border-sage-border py-14 md:py-20">
-        <Container>
-          <div className="max-w-3xl">
+      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border py-14 md:py-20 lg:min-h-[360px] lg:flex lg:items-center">
+        <HeaderAccent image="/images/page-faq.webp" alt="A woman takes notes at her kitchen table while asking questions on the phone" />
+        <Container className="relative z-10 w-full">
+          <Stagger immediate className="max-w-3xl lg:max-w-[52%]">
             <SectionHeading
               eyebrow="Frequently Asked Questions"
               title="Clarity before you begin"
@@ -81,7 +84,7 @@ export default async function FaqPage() {
                 ))}
               </div>
             )}
-          </div>
+          </Stagger>
         </Container>
       </section>
 

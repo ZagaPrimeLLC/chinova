@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { FALLBACK_IMAGE } from "@/config/media";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
@@ -69,7 +70,7 @@ export function ResourcesDirectory({ articles }: { articles: Article[] }) {
               <div>
                 <div className="relative h-48 bg-sage-low border-b border-sage">
                   <Image
-                    src={article.coverImageUrl ?? "/images/sanctuary-hero.png"}
+                    src={article.coverImageUrl ?? FALLBACK_IMAGE}
                     alt={article.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

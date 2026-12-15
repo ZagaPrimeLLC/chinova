@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import { FALLBACK_IMAGE, loopFor } from "@/config/media";
+import { PhotoBand } from "@/components/motion/HeroMedia";
+import { MotionVideo } from "@/components/motion/MotionVideo";
+import { Parallax } from "@/components/motion/Parallax";
+import { Stagger } from "@/components/motion/Stagger";
+import { HeroMedia } from "@/components/motion/HeroMedia";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -110,21 +116,17 @@ export default async function HomePage() {
 
       {/* SECTION 1: FULL-BLEED PHOTO HERO */}
       <section className="relative w-full min-h-[600px] lg:min-h-[680px] flex items-center bg-forest-deep text-cream overflow-hidden pt-20 pb-36 lg:pt-28 lg:pb-44">
-        <Image
-          src="/images/home-hero.jpg"
-          alt="Warm, compassionate psychiatric consultation at Chinova Psychiatry & Wellness"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+        <HeroMedia
+          image="/images/home-hero.webp"
+          alt="A woman talks comfortably with her clinician in a bright, calm office"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/45"
+          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-forest-deep/15"
         />
 
         <Container size="wide" className="relative z-10">
-          <div className="max-w-3xl">
+          <Stagger immediate delay={0.15} className="max-w-3xl">
             <p className="text-[12px] uppercase tracking-[0.2em] text-gold-soft font-semibold mb-4">
               Short Hills, NJ · In-Person &amp; Telehealth Across New Jersey
             </p>
@@ -150,7 +152,7 @@ export default async function HomePage() {
                 <span>Call {siteConfig.contact.phoneDisplay}</span>
               </a>
             </div>
-          </div>
+          </Stagger>
         </Container>
       </section>
 
@@ -255,18 +257,18 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-xl border border-gold/30 bg-cream">
+            <Parallax className="relative aspect-[4/3] w-full rounded-3xl shadow-xl border border-gold/30 bg-cream">
               <Image
-                src="/images/services-hero.jpg"
-                alt="Psychiatric nurse and patient conversing warmly at Chinova"
+                src="/images/home-whole-you.webp"
+                alt="A family walks through a sunlit park, a child riding on her father's shoulders"
                 fill
                 sizes="(max-width: 1024px) 100vw, 640px"
                 className="object-cover"
               />
-            </div>
+            </Parallax>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
                 icon: HeartHandshake,
@@ -309,7 +311,7 @@ export default async function HomePage() {
                 <CardDescription>{item.body}</CardDescription>
               </Card>
             ))}
-          </div>
+          </Stagger>
         </Container>
       </section>
 
@@ -327,7 +329,7 @@ export default async function HomePage() {
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service) => (
               <Card
                 key={service.id}
@@ -336,12 +338,11 @@ export default async function HomePage() {
               >
                 <div>
                   <div className="relative h-56 bg-sage-low border-b border-sage">
-                    <Image
-                      src={service.imageUrl ?? "/images/services-hero.jpg"}
+                    <MotionVideo
+                      video={loopFor(service.imageUrl)}
+                      poster={service.imageUrl ?? FALLBACK_IMAGE}
                       alt={service.title}
-                      fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover"
                     />
                   </div>
                   <div className="p-7 pb-5">
@@ -365,13 +366,18 @@ export default async function HomePage() {
                 </div>
               </Card>
             ))}
-          </div>
+          </Stagger>
         </Container>
       </section>
 
       {/* SECTION 6: CONDITIONS WE HELP TREAT */}
       <section className="bg-sage py-20 sm:py-24 border-y border-sage-border">
         <Container size="wide" className="text-center">
+          <PhotoBand
+            image="/images/home-not-alone.webp"
+            alt="Two friends sit side by side on a bench by a lake at sunrise, one with a hand on the other's shoulder"
+            className="mx-auto mb-12 aspect-[16/9] max-w-5xl sm:aspect-[21/9]"
+          />
           <SectionHeading
             eyebrow="Conditions We Help Treat"
             title="You don’t have to carry it alone"
@@ -478,12 +484,17 @@ export default async function HomePage() {
 
       {/* SECTION 8: FULL-BLEED INSURANCE & ACCESSIBILITY BANNER */}
       <section className="relative w-full overflow-hidden bg-forest-deep text-cream py-20 sm:py-28">
-        <Image
-          src="/images/service-coordinated.jpg"
-          alt="Warm collaborative mental healthcare at Chinova"
-          fill
-          sizes="100vw"
-          className="object-cover opacity-20"
+        <Parallax className="absolute inset-0" strength={12} zoom>
+          <MotionVideo
+            video={loopFor("/images/home-story-matters.webp")}
+            poster="/images/home-story-matters.webp"
+            alt="A woman holds a warm mug by the window with a quiet, reflective smile"
+            sizes="100vw"
+          />
+        </Parallax>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-forest-deep/80 via-forest-deep/60 to-forest-deep/85"
         />
         <Container size="wide" className="relative z-10 text-center">
           <div className="max-w-4xl mx-auto">
@@ -551,7 +562,7 @@ export default async function HomePage() {
                 <div>
                   <div className="relative h-52 bg-sage-low border-b border-sage">
                     <Image
-                      src={article.coverImageUrl ?? "/images/blog-depression-anxiety.jpg"}
+                      src={article.coverImageUrl ?? FALLBACK_IMAGE}
                       alt={article.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"

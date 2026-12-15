@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Stagger } from "@/components/motion/Stagger";
+import { HeaderAccent } from "@/components/motion/HeroMedia";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, CreditCard, IdCard, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -28,9 +30,10 @@ export default function InsurancePage() {
   return (
     <>
       {/* Header */}
-      <section className="bg-sage/70 border-b border-sage-border py-14 md:py-20">
-        <Container>
-          <div className="max-w-3xl">
+      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border py-14 md:py-20 lg:min-h-[360px] lg:flex lg:items-center">
+        <HeaderAccent image="/images/page-insurance.webp" alt="A man hands his insurance card across the front desk" />
+        <Container className="relative z-10 w-full">
+          <Stagger immediate className="max-w-3xl lg:max-w-[52%]">
             <SectionHeading
               eyebrow="Insurance & Payment"
               title="Insurance plans we accept"
@@ -47,7 +50,7 @@ export default function InsurancePage() {
                 Book an Appointment
               </Button>
             </div>
-          </div>
+          </Stagger>
         </Container>
       </section>
 

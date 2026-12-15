@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PhotoBand } from "@/components/motion/HeroMedia";
 import { CalendarCheck, LifeBuoy, Phone, ShieldCheck, UserRound } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getEffectiveSiteConfig } from "@/lib/db/cached";
@@ -40,6 +41,12 @@ export default async function BookAppointmentPage() {
           }
           as="h1"
           className="mb-10"
+        />
+
+        <PhotoBand
+          image="/images/page-book.webp"
+          alt="A man smiles while on the phone at home, a calendar open on the table"
+          className="mb-10 hidden aspect-[3/1] md:block"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

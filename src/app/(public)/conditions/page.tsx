@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Stagger } from "@/components/motion/Stagger";
+import { HeroMedia } from "@/components/motion/HeroMedia";
 import { siteConfig } from "@/config/site";
 import { getCachedConditions } from "@/lib/db/cached";
 import {
@@ -32,20 +33,16 @@ export default async function ConditionsPage() {
     <>
       {/* Full-Bleed Photo Hero */}
       <section className="relative w-full min-h-[420px] sm:min-h-[480px] flex items-center bg-forest-deep text-cream overflow-hidden py-20">
-        <Image
-          src="/images/conditions-hero.jpg"
-          alt="Compassionate psychiatric care consultation at Chinova Psychiatry & Wellness"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+        <HeroMedia
+          image="/images/conditions-hero.webp"
+          alt="A woman stands at an open window with her eyes closed, taking a slow calm breath"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/50"
+          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-forest-deep/20"
         />
         <Container size="wide" className="relative z-10">
-          <div className="max-w-3xl">
+          <Stagger immediate delay={0.15} className="max-w-3xl">
             <p className="text-[12px] uppercase tracking-[0.2em] text-gold-soft font-semibold mb-3">
               Conditions We Help Treat
             </p>
@@ -69,7 +66,7 @@ export default async function ConditionsPage() {
                 Explore Services
               </Button>
             </div>
-          </div>
+          </Stagger>
         </Container>
       </section>
 

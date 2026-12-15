@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Stagger } from "@/components/motion/Stagger";
+import { HeroMedia } from "@/components/motion/HeroMedia";
 import { siteConfig } from "@/config/site";
 import { getCachedArticles } from "@/lib/db/cached";
 import { Card, CardDescription, CardHeader, CardTitle, Container } from "@/components/ui";
@@ -25,20 +26,16 @@ export default async function BlogPage() {
   return (
     <>
       <section className="relative w-full min-h-[380px] sm:min-h-[440px] flex items-center bg-forest-deep text-cream overflow-hidden py-20">
-        <Image
-          src="/images/blog-depression-anxiety.jpg"
-          alt="The Chinova Psychiatry & Wellness blog"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+        <HeroMedia
+          image="/images/blog-hero.webp"
+          alt="A man reads on a tablet at his desk with a cup of tea and an open notebook"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/50"
+          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-forest-deep/20"
         />
         <Container size="wide" className="relative z-10">
-          <div className="max-w-3xl">
+          <Stagger immediate delay={0.15} className="max-w-3xl">
             <p className="text-[12px] uppercase tracking-[0.2em] text-gold-soft font-semibold mb-3">
               Blog
             </p>
@@ -49,7 +46,7 @@ export default async function BlogPage() {
               Calm, evidence-informed guides on recognizing symptoms, daily prevention,
               and coordinated psychiatric and therapeutic care.
             </p>
-          </div>
+          </Stagger>
         </Container>
       </section>
 
