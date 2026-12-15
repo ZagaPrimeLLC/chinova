@@ -25,14 +25,14 @@ export default async function BlogPage() {
 
   return (
     <>
-      <section className="relative w-full min-h-[380px] sm:min-h-[440px] flex items-center bg-forest-deep text-cream overflow-hidden py-20">
+      <section className="relative w-full min-h-[480px] sm:min-h-[560px] lg:min-h-[640px] flex items-end md:items-center bg-forest-deep text-cream overflow-hidden pt-64 pb-14 md:py-20">
         <HeroMedia
           image="/images/blog-hero.webp"
           alt="A man reads on a tablet at his desk with a cup of tea and an open notebook"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-forest-deep/20"
+          className="absolute inset-0 bg-gradient-to-t from-forest-deep from-35% via-forest-deep/85 via-60% to-forest-deep/5 md:bg-gradient-to-r md:from-forest-deep/95 md:from-0% md:via-forest-deep/70 md:via-50% md:to-forest-deep/20"
         />
         <Container size="wide" className="relative z-10">
           <Stagger immediate delay={0.15} className="max-w-3xl">

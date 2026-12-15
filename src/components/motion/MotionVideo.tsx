@@ -13,6 +13,8 @@ type Props = {
   priority?: boolean;
   sizes?: string;
   className?: string;
+  /** CSS object-position: the part of the picture to keep in view when cropped. */
+  focus?: string;
 };
 
 function allowsVideo() {
@@ -34,6 +36,7 @@ export function MotionVideo({
   priority,
   sizes = "100vw",
   className,
+  focus,
 }: Props) {
   const holder = useRef<HTMLDivElement>(null);
   const player = useRef<HTMLVideoElement>(null);
@@ -74,6 +77,7 @@ export function MotionVideo({
         fill
         priority={priority}
         sizes={sizes}
+        style={focus ? { objectPosition: focus } : undefined}
         className={cn("object-cover object-center", className)}
       />
       {source && !failed && (
@@ -90,6 +94,7 @@ export function MotionVideo({
           disablePictureInPicture
           onPlaying={() => setPlaying(true)}
           onError={() => setFailed(true)}
+          style={focus ? { objectPosition: focus } : undefined}
           className={cn(
             "absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000",
             playing ? "opacity-100" : "opacity-0",

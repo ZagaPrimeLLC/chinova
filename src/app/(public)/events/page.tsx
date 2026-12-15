@@ -63,7 +63,7 @@ export default function EventsPage() {
       ))}
 
       {/* Header */}
-      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border py-14 md:py-20 lg:min-h-[360px] lg:flex lg:items-center">
+      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border py-14 md:py-20 lg:min-h-[460px] lg:flex lg:items-center">
         <HeaderAccent image="/images/page-events.webp" alt="A small community group sits in a circle, listening and smiling" />
         <Container className="relative z-10 w-full">
           <Stagger immediate className="max-w-3xl lg:max-w-[52%]">

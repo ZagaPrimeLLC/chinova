@@ -1,19 +1,23 @@
 import Image from "next/image";
-import { loopFor } from "@/config/media";
+import { focusFor, loopFor } from "@/config/media";
 import { MotionVideo } from "./MotionVideo";
-import { Parallax } from "./Parallax";
+import { Float, Parallax } from "./Parallax";
 
 /** Full-bleed hero background: a still that plays its loop and drifts on scroll. */
 export function HeroMedia({ image, alt }: { image: string; alt: string }) {
   return (
-    <Parallax className="absolute inset-0" strength={10} zoom>
+    <Parallax
+      className="absolute inset-x-0 top-0 h-[62%] md:inset-0 md:h-auto"
+      strength={6}
+      atPageTop
+    >
       <MotionVideo
         video={loopFor(image)}
         poster={image}
         alt={alt}
         priority
         sizes="100vw"
-        className="object-[72%_center] md:object-center"
+        focus={focusFor(image)}
       />
     </Parallax>
   );
@@ -25,28 +29,25 @@ export function HeroMedia({ image, alt }: { image: string; alt: string }) {
  */
 export function HeaderAccent({ image, alt }: { image: string; alt: string }) {
   return (
-    <div
-      aria-hidden={alt ? undefined : true}
-      className="absolute inset-y-0 right-0 w-full opacity-15 lg:w-[46%] lg:opacity-100"
-    >
-      <Parallax className="absolute inset-0" strength={8}>
-        <Image
-          src={image}
-          alt={alt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 46vw"
-          className="object-cover object-center"
-        />
-      </Parallax>
+    <div className="absolute inset-y-0 right-0 w-full opacity-15 lg:w-[46%] lg:opacity-100">
+      <Image
+        src={image}
+        alt={alt}
+        fill
+        priority
+        sizes="(max-width: 1024px) 100vw, 46vw"
+        style={{ objectPosition: focusFor(image) }}
+        className="object-cover"
+      />
       <div
         aria-hidden="true"
-        className="absolute -inset-px hidden bg-gradient-to-r from-[#ECF1EC] via-[#ECF1EC]/55 to-transparent lg:block"
+        className="absolute -inset-px hidden bg-gradient-to-r from-[#ECF1EC] via-[#ECF1EC]/40 via-25% to-transparent lg:block"
       />
     </div>
   );
 }
 
-/** Wide rounded photo band that drifts on scroll. */
+/** Wide rounded photo that floats a little against the scroll, uncropped by motion. */
 export function PhotoBand({
   image,
   alt,
@@ -57,17 +58,17 @@ export function PhotoBand({
   className?: string;
 }) {
   return (
-    <Parallax
-      strength={7}
-      className={`relative w-full rounded-3xl border border-gold/30 bg-sage-low shadow-xl ${className ?? ""}`}
+    <Float
+      className={`relative w-full overflow-hidden rounded-3xl border border-gold/30 bg-sage-low shadow-xl ${className ?? ""}`}
     >
       <Image
         src={image}
         alt={alt}
         fill
         sizes="(max-width: 1280px) 100vw, 1200px"
-        className="object-cover object-center"
+        style={{ objectPosition: focusFor(image) }}
+        className="object-cover"
       />
-    </Parallax>
+    </Float>
   );
 }

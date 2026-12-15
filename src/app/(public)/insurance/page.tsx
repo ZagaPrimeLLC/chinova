@@ -30,7 +30,7 @@ export default function InsurancePage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border py-14 md:py-20 lg:min-h-[360px] lg:flex lg:items-center">
+      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border py-14 md:py-20 lg:min-h-[460px] lg:flex lg:items-center">
         <HeaderAccent image="/images/page-insurance.webp" alt="A man hands his insurance card across the front desk" />
         <Container className="relative z-10 w-full">
           <Stagger immediate className="max-w-3xl lg:max-w-[52%]">

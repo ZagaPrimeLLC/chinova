@@ -33,7 +33,7 @@ export default function ContactPage() {
         <PhotoBand
           image="/images/page-contact.webp"
           alt="A tree-lined path leads to the entrance of a brick office building"
-          className="mb-12 aspect-[16/9] sm:aspect-[3/1]"
+          className="mb-12 aspect-[3/2] sm:aspect-[2/1]"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

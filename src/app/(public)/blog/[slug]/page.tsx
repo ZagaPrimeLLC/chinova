@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Parallax } from "@/components/motion/Parallax";
+import { Float } from "@/components/motion/Parallax";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -127,7 +127,7 @@ async function ArticleDetailContent({
       </p>
 
       {article.coverImageUrl && (
-        <Parallax strength={6} className="relative rounded-2xl border border-sage-border aspect-[16/9] mb-10 bg-sage-low">
+        <Float className="relative overflow-hidden rounded-2xl border border-sage-border aspect-[3/2] mb-10 bg-sage-low">
           <Image
             src={article.coverImageUrl}
             alt={article.title}
@@ -136,7 +136,7 @@ async function ArticleDetailContent({
             sizes="(max-width: 768px) 100vw, 760px"
             className="object-cover"
           />
-        </Parallax>
+        </Float>
       )}
 
       <MarkdownRenderer content={article.body} />

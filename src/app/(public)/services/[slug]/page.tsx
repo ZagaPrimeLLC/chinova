@@ -81,7 +81,7 @@ async function ServiceDetailContent({
         </p>
 
         {service.imageUrl && (
-          <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl border border-sage-border bg-sage-low">
+          <div className="relative mb-10 aspect-[3/2] overflow-hidden rounded-2xl border border-sage-border bg-sage-low">
             <MotionVideo
               video={loopFor(service.imageUrl)}
               poster={service.imageUrl}

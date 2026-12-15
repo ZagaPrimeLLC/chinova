@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { FALLBACK_IMAGE, loopFor } from "@/config/media";
+import { FALLBACK_IMAGE, focusFor, loopFor } from "@/config/media";
 import { PhotoBand } from "@/components/motion/HeroMedia";
 import { MotionVideo } from "@/components/motion/MotionVideo";
-import { Parallax } from "@/components/motion/Parallax";
+import { Float, Parallax } from "@/components/motion/Parallax";
 import { Stagger } from "@/components/motion/Stagger";
 import { HeroMedia } from "@/components/motion/HeroMedia";
 import Link from "next/link";
@@ -115,14 +115,14 @@ export default async function HomePage() {
       <JsonLd data={websiteSchema} />
 
       {/* SECTION 1: FULL-BLEED PHOTO HERO */}
-      <section className="relative w-full min-h-[600px] lg:min-h-[680px] flex items-center bg-forest-deep text-cream overflow-hidden pt-20 pb-36 lg:pt-28 lg:pb-44">
+      <section className="relative w-full min-h-[640px] lg:min-h-[760px] flex items-end md:items-center bg-forest-deep text-cream overflow-hidden pt-72 pb-32 md:pt-20 md:pb-36 lg:pt-28 lg:pb-44">
         <HeroMedia
           image="/images/home-hero.webp"
           alt="A woman talks comfortably with her clinician in a bright, calm office"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-forest-deep/15"
+          className="absolute inset-0 bg-gradient-to-t from-forest-deep from-35% via-forest-deep/85 via-60% to-forest-deep/5 md:bg-gradient-to-r md:from-forest-deep/95 md:from-0% md:via-forest-deep/70 md:via-50% md:to-forest-deep/15"
         />
 
         <Container size="wide" className="relative z-10">
@@ -257,7 +257,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <Parallax className="relative aspect-[4/3] w-full rounded-3xl shadow-xl border border-gold/30 bg-cream">
+            <Float className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-xl border border-gold/30 bg-cream">
               <Image
                 src="/images/home-whole-you.webp"
                 alt="A family walks through a sunlit park, a child riding on her father's shoulders"
@@ -265,7 +265,7 @@ export default async function HomePage() {
                 sizes="(max-width: 1024px) 100vw, 640px"
                 className="object-cover"
               />
-            </Parallax>
+            </Float>
           </div>
 
           <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -337,7 +337,7 @@ export default async function HomePage() {
                 className="overflow-hidden flex flex-col justify-between bg-surface-card"
               >
                 <div>
-                  <div className="relative h-56 bg-sage-low border-b border-sage">
+                  <div className="relative aspect-[3/2] bg-sage-low border-b border-sage">
                     <MotionVideo
                       video={loopFor(service.imageUrl)}
                       poster={service.imageUrl ?? FALLBACK_IMAGE}
@@ -376,7 +376,7 @@ export default async function HomePage() {
           <PhotoBand
             image="/images/home-not-alone.webp"
             alt="Two friends sit side by side on a bench by a lake at sunrise, one with a hand on the other's shoulder"
-            className="mx-auto mb-12 aspect-[16/9] max-w-5xl sm:aspect-[21/9]"
+            className="mx-auto mb-12 aspect-[21/9] max-w-5xl"
           />
           <SectionHeading
             eyebrow="Conditions We Help Treat"
@@ -483,11 +483,12 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION 8: FULL-BLEED INSURANCE & ACCESSIBILITY BANNER */}
-      <section className="relative w-full overflow-hidden bg-forest-deep text-cream py-20 sm:py-28">
-        <Parallax className="absolute inset-0" strength={12} zoom>
+      <section className="relative w-full overflow-hidden bg-forest-deep text-cream py-24 sm:py-36">
+        <Parallax className="absolute inset-0" strength={4}>
           <MotionVideo
             video={loopFor("/images/home-story-matters.webp")}
             poster="/images/home-story-matters.webp"
+            focus={focusFor("/images/home-story-matters.webp")}
             alt="A woman holds a warm mug by the window with a quiet, reflective smile"
             sizes="100vw"
           />
@@ -560,7 +561,7 @@ export default async function HomePage() {
                 className="overflow-hidden flex flex-col justify-between bg-surface-card"
               >
                 <div>
-                  <div className="relative h-52 bg-sage-low border-b border-sage">
+                  <div className="relative aspect-[3/2] bg-sage-low border-b border-sage">
                     <Image
                       src={article.coverImageUrl ?? FALLBACK_IMAGE}
                       alt={article.title}

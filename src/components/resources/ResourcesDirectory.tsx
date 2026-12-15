@@ -68,7 +68,7 @@ export function ResourcesDirectory({ articles }: { articles: Article[] }) {
               className="overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-48 bg-sage-low border-b border-sage">
+                <div className="relative aspect-[3/2] bg-sage-low border-b border-sage">
                   <Image
                     src={article.coverImageUrl ?? FALLBACK_IMAGE}
                     alt={article.title}
