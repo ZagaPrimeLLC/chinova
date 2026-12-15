@@ -258,12 +258,11 @@ export default async function HomePage() {
             </div>
 
             <Float className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-xl border border-gold/30 bg-cream">
-              <Image
-                src="/images/home-whole-you.webp"
+              <MotionVideo
+                video={loopFor("/images/home-whole-you.webp")}
+                poster="/images/home-whole-you.webp"
                 alt="A family walks through a sunlit park, a child riding on her father's shoulders"
-                fill
                 sizes="(max-width: 1024px) 100vw, 640px"
-                className="object-cover"
               />
             </Float>
           </div>
@@ -562,12 +561,11 @@ export default async function HomePage() {
               >
                 <div>
                   <div className="relative aspect-[3/2] bg-sage-low border-b border-sage">
-                    <Image
-                      src={article.coverImageUrl ?? FALLBACK_IMAGE}
+                    <MotionVideo
+                      video={loopFor(article.coverImageUrl ?? FALLBACK_IMAGE)}
+                      poster={article.coverImageUrl ?? FALLBACK_IMAGE}
                       alt={article.title}
-                      fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
                     />
                   </div>
                   <div className="p-7 pb-5">
