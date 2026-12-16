@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PhotoBand } from "@/components/motion/HeroMedia";
 import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Button, Card, Container, SectionHeading } from "@/components/ui";
@@ -26,7 +27,13 @@ export default function ContactPage() {
           title="Reach out in complete confidence"
           description="Have a question about our services, availability, or how to begin? Call the office. For anything about your own care, use the patient portal."
           as="h1"
-          className="mb-12"
+          className="mb-10"
+        />
+
+        <PhotoBand
+          image="/images/page-contact.webp"
+          alt="A tree-lined path leads to the entrance of a brick office building"
+          className="mb-12 aspect-[3/2] sm:aspect-[2/1]"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -64,9 +71,9 @@ export default function ContactPage() {
 
                 <div className="flex items-start gap-3">
                   <Mail className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <div className="font-medium text-forest-deep">Email (general questions only)</div>
-                    <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-forest-deep transition-colors">
+                    <a href={`mailto:${siteConfig.contact.email}`} className="break-all hover:text-forest-deep transition-colors">
                       {siteConfig.contact.email}
                     </a>
                     <div className="text-[13px] mt-1">Please do not email health or personal details.</div>

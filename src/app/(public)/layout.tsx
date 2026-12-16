@@ -1,4 +1,6 @@
 import { Suspense, type ReactNode } from "react";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { TopBar } from "@/components/layout/TopBar";
 import { Header } from "@/components/layout/Header";
 import { CrisisStrip } from "@/components/layout/CrisisStrip";
@@ -30,6 +32,8 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <ScrollToTop />
       <CookieNotice />
       <SiteTracker />
+      <ScrollProgress />
+      <SmoothScroll />
     </div>
   );
 }
