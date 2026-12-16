@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { PhotoBand } from "@/components/motion/HeroMedia";
+import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { Card, Container, SectionHeading } from "@/components/ui";
-import { ContactForm } from "@/components/forms/ContactForm";
+import { Button, Card, Container, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Reach Chinova Psychiatry & Wellness in complete confidence by phone, WhatsApp, or secure message.",
+    "Office address, phone and hours for Chinova Psychiatry & Wellness in Short Hills, New Jersey.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: `Contact | ${siteConfig.name}`,
     description:
-      "Reach Chinova Psychiatry & Wellness in complete confidence by phone, WhatsApp, or secure message.",
+      "Office address, phone and hours for Chinova Psychiatry & Wellness in Short Hills, New Jersey.",
     url: "/contact",
   },
 };
@@ -25,9 +25,15 @@ export default function ContactPage() {
         <SectionHeading
           eyebrow="Get in Touch"
           title="Reach out in complete confidence"
-          description="Have a question about our services, availability, or how to begin? Send a message or reach our intake line directly."
+          description="Have a question about our services, availability, or how to begin? Call the office. For anything about your own care, use the patient portal."
           as="h1"
-          className="mb-12"
+          className="mb-10"
+        />
+
+        <PhotoBand
+          image="/images/page-contact.webp"
+          alt="A tree-lined path leads to the entrance of a brick office building"
+          className="mb-12 aspect-[3/2] sm:aspect-[2/1]"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -64,25 +70,13 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MessageCircle className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <div className="font-medium text-forest-deep">WhatsApp</div>
-                    <a
-                      href={siteConfig.contact.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-forest-deep transition-colors"
-                    >
-                      {siteConfig.contact.whatsappDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
                   <Mail className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <div className="font-medium text-forest-deep">Email</div>
-                    <span>{siteConfig.contact.email}</span>
+                  <div className="min-w-0">
+                    <div className="font-medium text-forest-deep">Email (general questions only)</div>
+                    <a href={`mailto:${siteConfig.contact.email}`} className="break-all hover:text-forest-deep transition-colors">
+                      {siteConfig.contact.email}
+                    </a>
+                    <div className="text-[13px] mt-1">Please do not email health or personal details.</div>
                   </div>
                 </div>
 
@@ -101,8 +95,39 @@ export default function ContactPage() {
             </Card>
           </div>
 
-          <div className="lg:col-span-7">
-            <ContactForm />
+          <div className="lg:col-span-7 space-y-6">
+            <Card hoverable={false} className="space-y-4">
+              <h2 className="font-serif text-[22px] text-forest-deep font-medium">
+                Appointments and questions about your care
+              </h2>
+              <p className="text-[15px] leading-[1.75] text-ink-muted">
+                To request a visit, reschedule, or send a message to your clinician, use our
+                patient portal or call the office. We do not take patient messages through this
+                website.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Button href="/book-appointment" variant="primary" size="lg">
+                  Book an Appointment
+                </Button>
+                <Button href={siteConfig.contact.phoneHref} variant="secondary" size="lg">
+                  Call {siteConfig.contact.phoneDisplay}
+                </Button>
+              </div>
+            </Card>
+
+            <Card hoverable={false} className="bg-sage-low space-y-3">
+              <div className="flex items-center gap-2.5 font-serif text-[20px] text-forest-deep font-medium">
+                <ShieldCheck className="h-5 w-5 text-gold" aria-hidden="true" />
+                <h2>Providers and community partners</h2>
+              </div>
+              <p className="text-[14px] leading-[1.7] text-ink-muted">
+                To refer a patient, call the office or fax {siteConfig.contact.faxDisplay}. Please
+                do not send patient information by email. For partnerships, events and other
+                general questions, email is fine.
+              </p>
+            </Card>
+
+            <p className="text-[13px] text-ink-muted">{siteConfig.crisis.fullNotice}</p>
           </div>
         </div>
       </Container>

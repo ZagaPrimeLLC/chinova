@@ -35,7 +35,7 @@ export async function generateMetadata({
       url: `/conditions/${condition.slug}`,
       images: [
         {
-          url: "/images/conditions-hero.jpg",
+          url: "/images/conditions-hero.webp",
           width: 1200,
           height: 630,
           alt: condition.title,
@@ -46,7 +46,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${title} | ${siteConfig.name}`,
       description,
-      images: ["/images/conditions-hero.jpg"],
+      images: ["/images/conditions-hero.webp"],
     },
   };
 }

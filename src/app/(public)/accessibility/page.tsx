@@ -28,7 +28,7 @@ export default function AccessibilityPage() {
             <p>
               We aim for this website to conform to the Web Content Accessibility Guidelines (WCAG)
               2.1 Level AA. The site supports keyboard navigation and screen readers, uses
-              descriptive labels on every form field, keeps text readable against its background,
+              descriptive labels on links and buttons, keeps text readable against its background,
               includes a &quot;skip to main content&quot; link, and works when you zoom in up to
               200%.
             </p>

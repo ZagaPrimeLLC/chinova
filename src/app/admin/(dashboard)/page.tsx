@@ -1,46 +1,15 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, FileText, Mail, Users } from "lucide-react";
-import {
-  getAdminDashboardStats,
-  getAppointmentRequestsAdmin,
-  getAppointments30DaySeries,
-} from "@/lib/db/queries";
-import {
-  Badge,
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Eyebrow,
-  Skeleton,
-} from "@/components/ui";
-import { RequestsChart30d } from "@/components/admin/RequestsChart30d";
+import { FileText, Users } from "lucide-react";
+import { getAdminDashboardStats } from "@/lib/db/queries";
+import { Card, Eyebrow, Skeleton } from "@/components/ui";
 
 async function OverviewContent() {
   await connection();
-  const [stats, series, recentRequests] = await Promise.all([
-    getAdminDashboardStats(),
-    getAppointments30DaySeries(),
-    getAppointmentRequestsAdmin(),
-  ]);
+  const stats = await getAdminDashboardStats();
 
   const cards = [
-    {
-      label: "New Requests",
-      value: stats.newAppointments,
-      sub: `${stats.totalAppointments} total`,
-      href: "/admin/appointments",
-      icon: CalendarCheck,
-    },
-    {
-      label: "Unread Messages",
-      value: stats.unreadMessages,
-      sub: "Contact inbox",
-      href: "/admin/messages",
-      icon: Mail,
-    },
     {
       label: "Published Content",
       value: stats.publishedServices + stats.publishedConditions,
@@ -59,7 +28,7 @@ async function OverviewContent() {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {cards.map((c) => (
           <Link key={c.label} href={c.href}>
             <Card className="h-full">
@@ -78,50 +47,11 @@ async function OverviewContent() {
         ))}
       </div>
 
-      <RequestsChart30d data={series} />
-
       <Card hoverable={false}>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <div>
-            <CardTitle>Recent Appointment Requests</CardTitle>
-            <CardDescription>Latest inquiries awaiting review.</CardDescription>
-          </div>
-          <Link
-            href="/admin/appointments"
-            className="inline-flex items-center gap-1 text-[13px] font-medium text-forest-deep hover:text-gold"
-          >
-            <span>Manage all</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </CardHeader>
-
-        {recentRequests.length === 0 ? (
-          <p className="text-[14px] text-ink-muted py-4">
-            No appointment requests yet.
-          </p>
-        ) : (
-          <div className="divide-y divide-sage">
-            {recentRequests.slice(0, 5).map((req) => (
-              <div
-                key={req.id}
-                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-              >
-                <div>
-                  <div className="font-medium text-[14px] text-forest-deep">
-                    {req.fullName}
-                  </div>
-                  <div className="text-[12px] text-ink-muted">
-                    {req.preferredDate} ({req.preferredTime}) ·{" "}
-                    {req.consultationType === "in_person" ? "In-Person" : "Online"}
-                  </div>
-                </div>
-                <Badge variant={req.status === "new" ? "gold" : "sage"}>
-                  {req.status}
-                </Badge>
-              </div>
-            ))}
-          </div>
-        )}
+        <p className="text-[14px] leading-[1.7] text-ink-muted">
+          This website does not take appointment requests or messages. Patients book and
+          message through the patient portal, so there is no patient inbox here.
+        </p>
       </Card>
     </>
   );
@@ -131,13 +61,13 @@ export default function AdminOverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <Eyebrow className="mb-2">Practice Overview</Eyebrow>
+        <Eyebrow className="mb-2">Website Overview</Eyebrow>
         <h1 className="font-serif text-[30px] sm:text-[36px] text-forest-deep font-normal">
           Welcome back
         </h1>
       </div>
 
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <Suspense fallback={<Skeleton className="h-64 w-full" />}>
         <OverviewContent />
       </Suspense>
     </div>

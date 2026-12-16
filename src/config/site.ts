@@ -29,6 +29,13 @@ export const siteConfig = {
     addressLine2: "Short Hills, NJ 07078",
   },
 
+  // Links into the clinic's patient portal (its EHR). Scheduling and patient
+  // messages happen there, never on this site. Empty means "call the office".
+  booking: {
+    requestUrl: process.env.NEXT_PUBLIC_EHR_BOOKING_URL ?? "",
+    portalUrl: process.env.NEXT_PUBLIC_EHR_PORTAL_URL ?? "",
+  },
+
   hours: [
     { label: "New Patients", value: "Appointments within 7 days" },
     { label: "Location", value: "Short Hills, NJ & NJ Telehealth" },

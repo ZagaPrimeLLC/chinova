@@ -1,7 +1,9 @@
 import { Suspense } from "react";
+import { Float } from "@/components/motion/Parallax";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { MotionVideo } from "@/components/motion/MotionVideo";
+import { loopFor } from "@/config/media";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -126,16 +128,15 @@ async function ArticleDetailContent({
       </p>
 
       {article.coverImageUrl && (
-        <div className="relative rounded-2xl overflow-hidden border border-sage-border aspect-[16/9] mb-10 bg-sage-low">
-          <Image
-            src={article.coverImageUrl}
+        <Float className="relative overflow-hidden rounded-2xl border border-sage-border aspect-[3/2] mb-10 bg-sage-low">
+          <MotionVideo
+            video={loopFor(article.coverImageUrl)}
+            poster={article.coverImageUrl}
             alt={article.title}
-            fill
             priority
             sizes="(max-width: 768px) 100vw, 760px"
-            className="object-cover"
           />
-        </div>
+        </Float>
       )}
 
       <MarkdownRenderer content={article.body} />

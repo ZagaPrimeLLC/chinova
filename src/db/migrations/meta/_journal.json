@@ -15,6 +15,13 @@
       "when": 1797085882499,
       "tag": "0001_analytics_and_referrals",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797267644843,
+      "tag": "0002_drop_patient_tables",
+      "breakpoints": true
     }
   ]
 }

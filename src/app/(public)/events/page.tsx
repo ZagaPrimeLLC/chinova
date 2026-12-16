@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Stagger } from "@/components/motion/Stagger";
+import { HeaderAccent } from "@/components/motion/HeroMedia";
 import { siteConfig } from "@/config/site";
 import { practiceEvents, type PracticeEvent } from "@/content/events";
 import { Container, SectionHeading } from "@/components/ui";
@@ -61,16 +63,17 @@ export default function EventsPage() {
       ))}
 
       {/* Header */}
-      <section className="bg-sage/70 border-b border-sage-border py-14 md:py-20">
-        <Container>
-          <div className="max-w-3xl">
+      <section className="relative overflow-hidden bg-sage/70 border-b border-sage-border pb-14 lg:py-20 lg:min-h-[460px] lg:flex lg:items-center">
+        <HeaderAccent image="/images/page-events.webp" alt="A small community group sits in a circle, listening and smiling" />
+        <Container className="relative z-10 w-full pt-10 lg:pt-0">
+          <Stagger immediate className="max-w-3xl lg:max-w-[52%]">
             <SectionHeading
               eyebrow="Events"
               title="Events at Chinova"
               description="Events hosted by Chinova Psychiatry & Wellness, in Short Hills and online, are listed here."
               as="h1"
             />
-          </div>
+          </Stagger>
         </Container>
       </section>
 

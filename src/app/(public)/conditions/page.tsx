@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Stagger } from "@/components/motion/Stagger";
+import { HeroMedia } from "@/components/motion/HeroMedia";
 import { siteConfig } from "@/config/site";
 import { getCachedConditions } from "@/lib/db/cached";
 import {
@@ -31,21 +32,17 @@ export default async function ConditionsPage() {
   return (
     <>
       {/* Full-Bleed Photo Hero */}
-      <section className="relative w-full min-h-[420px] sm:min-h-[480px] flex items-center bg-forest-deep text-cream overflow-hidden py-20">
-        <Image
-          src="/images/conditions-hero.jpg"
-          alt="Compassionate psychiatric care consultation at Chinova Psychiatry & Wellness"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+      <section className="relative w-full min-h-[480px] sm:min-h-[560px] lg:min-h-[640px] flex items-end md:items-center bg-forest-deep text-cream overflow-hidden pt-64 pb-14 md:py-20">
+        <HeroMedia
+          image="/images/conditions-hero.webp"
+          alt="A woman stands at an open window with her eyes closed, taking a slow calm breath"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/50"
+          className="absolute inset-0 bg-gradient-to-t from-forest-deep from-35% via-forest-deep/85 via-60% to-forest-deep/5 md:bg-gradient-to-r md:from-forest-deep/95 md:from-0% md:via-forest-deep/70 md:via-50% md:to-forest-deep/20"
         />
         <Container size="wide" className="relative z-10">
-          <div className="max-w-3xl">
+          <Stagger immediate delay={0.15} className="max-w-3xl">
             <p className="text-[12px] uppercase tracking-[0.2em] text-gold-soft font-semibold mb-3">
               Conditions We Help Treat
             </p>
@@ -69,7 +66,7 @@ export default async function ConditionsPage() {
                 Explore Services
               </Button>
             </div>
-          </div>
+          </Stagger>
         </Container>
       </section>
 

@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, AlertCircle } from "lucide-react";
+import { Phone, AlertCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getEffectiveSiteConfig } from "@/lib/db/cached";
 import { Container } from "@/components/ui";
@@ -18,18 +18,6 @@ export async function TopBar() {
           >
             <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             <span>{effective.phoneDisplay}</span>
-          </a>
-          <span className="text-cream/30" aria-hidden="true">
-            |
-          </span>
-          <a
-            href={effective.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 hover:text-gold-soft transition-colors duration-200"
-          >
-            <MessageCircle className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            <span>WhatsApp: {effective.whatsappDisplay}</span>
           </a>
         </div>
 

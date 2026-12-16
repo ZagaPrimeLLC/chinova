@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { FALLBACK_IMAGE, loopFor } from "@/config/media";
+import { MotionVideo } from "@/components/motion/MotionVideo";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
 import type { Article } from "@/db/schema";
 import { cn } from "@/lib/utils";
@@ -67,13 +68,12 @@ export function ResourcesDirectory({ articles }: { articles: Article[] }) {
               className="overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-48 bg-sage-low border-b border-sage">
-                  <Image
-                    src={article.coverImageUrl ?? "/images/sanctuary-hero.png"}
+                <div className="relative aspect-[3/2] bg-sage-low border-b border-sage">
+                  <MotionVideo
+                    video={loopFor(article.coverImageUrl ?? FALLBACK_IMAGE)}
+                    poster={article.coverImageUrl ?? FALLBACK_IMAGE}
                     alt={article.title}
-                    fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
                   />
                 </div>
                 <div className="p-6 pb-4">

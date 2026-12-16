@@ -381,7 +381,7 @@ export const placeholderFaqs = [
     category: "Appointments & Getting Started",
     question: "What are the three steps to get started?",
     answer:
-      "1) Call to schedule at (908) 280-1337 (or submit a request online). 2) Meet your provider within 7 days, in person or online. 3) Create your care plan together so your treatment fits your life.",
+      "1) Call to schedule at (908) 280-1337 (or request a visit through our patient portal). 2) Meet your provider within 7 days, in person or online. 3) Create your care plan together so your treatment fits your life.",
     sortOrder: 2,
     isPublished: true,
   },
@@ -429,7 +429,7 @@ export const placeholderFaqs = [
     category: "Privacy & Urgent Support",
     question: "How is my privacy protected?",
     answer:
-      "Confidentiality is foundational to our practice. Online inquiry forms collect only essential contact details, and clinical care is delivered in strict accordance with medical privacy standards.",
+      "Confidentiality is foundational to our practice. This website does not collect your personal or health details; scheduling happens in our secure patient portal, and clinical care is delivered in strict accordance with medical privacy standards.",
     sortOrder: 8,
     isPublished: true,
   },
