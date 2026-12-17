@@ -122,7 +122,7 @@ export default async function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-forest-deep from-35% via-forest-deep/85 via-60% to-forest-deep/5 md:bg-gradient-to-r md:from-forest-deep/95 md:from-0% md:via-forest-deep/70 md:via-50% md:to-forest-deep/15"
+          className="absolute inset-0 bg-gradient-to-t from-forest-deep from-32% via-forest-deep/80 via-56% to-transparent to-72% md:bg-gradient-to-r md:from-forest-deep/90 md:from-0% md:via-forest-deep/45 md:via-40% md:to-transparent md:to-70%"
         />
 
         <Container size="wide" className="relative z-10">
